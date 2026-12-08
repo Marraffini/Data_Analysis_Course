@@ -1,0 +1,497 @@
+---
+title: "Multivariate statistics"
+bibliography: references.bib
+---
+
+```{r, echo=FALSE, message=FALSE}
+knitr::opts_chunk$set(echo = TRUE, warning=FALSE, message=FALSE, comment=NA)
+```
+
+```{r, echo=FALSE, warning=FALSE}
+library(tidyverse)
+library(GGally)
+library(FactoMineR)
+library(GDAtools)
+library(factoextra)
+library(patchwork)
+theme_set(theme_bw())
+```
+
+::: {.callout-note}
+There is no Study guide for this topic.
+:::
+
+## Learning Objectives
+
+* 	Differentiate between a univariate and multivariate analysis.
+* 	Perform a Principal Component Analysis (PCA)
+* 	Perform a Multivariate Correspondence Analysis (MCA)
+
+## Multivariate analysis vs univariate analysis?
+
+**Univariate** methods look at variables in isolation. **Multivariate** methods look at how all variables relate to each other at once. In a univariate analysis, we have only one response variable (hence the "uni" prefix). When doing a multivariate analysis, we consider the interactions between two or more variables simultaneously. That is, we have multiple response variables.
+
+Compared to univariate methods, multivariate methods can:
+
+* save time and effort.
+* reveal patterns that cannot be seen by looking at one variable at a time.
+
+## Multivariable analysis vs multivariate analysis?
+
+We learned about models with multiple predictors. In this case, we use multiple variables to model one response variable; therefore, this is a univariate analysis with multiple predictor variables, or a **multivariable analysis**. In contrast, when we want to refer to an analysis that considers the simultaneous interactions between multiple response variables, we call it a **multivariate analysis**.
+
+## Looking at all variables at the same time.
+
+### The iris dataset
+
+The data collected by Edgar @IRIS, gives the measurements in centimeters of the variables sepal length and width and petal length and width, respectively, for 50 flowers from each of 3 species of iris. The species are Iris setosa, versicolor, and virginica.
+
+```{r}
+# Load the dataset
+data(iris)
+head(iris)
+
+#Selection of numerical data
+iris_quant <- iris[, 1:4]
+```
+
+How do these variables relate individually?
+
+We can use a Pairs Plot to see relationships between variables:
+
+```{r message=FALSE}
+  
+library(GGally)
+ggpairs(iris, columns = 1:4, aes(color = Species))
+
+```
+
+We can see that in all the combinations Setosa separates from the other two species. The information that Setosa is different than the other two species, in terms of petals and sepals variables.
+
+## Multiple numerical variables
+
+### The idea behind the PCA
+
+How can we integrate all that information of multiple variables?
+
+If we can find a way to combine all the variables into two single new variables we can summarize may plots into one. Principal Components (PCs) are exactly that, they can be thought as new variables that combines all the information of many variables into a few. This is call **Dimensional Reduction**.
+
+Obtaining the PCs can also be thought as getting a new set of axes that go trough all the datapoints as if we were "rotating" the original axis, but to a position were the distances to the first PC are minimized. Also, all the PCs are perpendicular to each other and therefore, uncorrelated.
+
+Now, we should be careful of not getting this confused with a linear regression. One way to visualize the difference is thinking that the points "fall" straight to the regression (left plot) line. But, the points are "attracted" to the PCs perpendicularly (right plot).
+
+```{r echo=FALSE}
+
+X1 <- c(-3,1,1,-3,0,-1,-1,0,-1,-1,3,4,5,-2,1,2,-2,-1,1,-2,1,
+        -3,4,-6,1,-3,-4,3,3,-5,0,3,0,-3,1,-2,-1,0,-3,3,-4,-4,
+        -7,-5,-2,-2,-1,1,1,2,0,0,2,-2,4,2,1,2,2,7,0,3,2,5,2,6,
+        0,4,0,-2,-1,2,0,-1,-2,-4,-1)
+X2 <- c(-4,-3,4,-5,-1,-1,-2,2,1,0,3,2,3,-4,2,-1,2,-1,4,-2,6,
+        -2,-1,-2,-1,-1,-3,5,2,-1,3,3,1,-3,1,3,-3,2,-2,4,-4,-6,
+        -4,-7,0,-3,1,-2,0,2,-5,2,-2,-1,4,1,1,0,1,5,1,0,1,1,0,2,
+        0,7,-2,3,-1,-2,-3,0,0,0,0)
+df <- data.frame(cbind(X1, X2))
+
+# Data prep (swap in ranks here if you want the Spearman version)
+df_s <- as.data.frame(scale(df))
+pc   <- prcomp(df_s, scale. = FALSE)   # already standardised
+v    <- pc$rotation
+
+base <- ggplot(df_s, aes(X1, X2)) +
+  coord_fixed() +
+  geom_hline(yintercept = 0, colour = "black") +
+  geom_vline(xintercept = 0, colour = "black") +
+  theme_minimal()
+
+# ---------- Plot 1: regression, vertical residuals ----------
+fit <- lm(X2 ~ X1, data = df_s)
+res_df <- data.frame(x = df_s$X1, y = df_s$X2, yend = fitted(fit))
+ss_vert <- sum(resid(fit)^2)
+
+p1 <- base +
+  geom_segment(data = res_df, aes(x = x, y = y, xend = x, yend = yend),
+               colour = "purple", alpha = 0.6) +
+  geom_point(alpha = 1/3) +
+  geom_abline(intercept = coef(fit)[1], slope = coef(fit)[2],
+              colour = "blue", linetype = "dashed", linewidth = 0.8) +
+  labs(title = "Regression: minimise vertical distances")
+
+# ---------- Plot 2: PCA, perpendicular distances to PC1 ----------
+proj <- data.frame(
+  x    = df_s$X1,
+  y    = df_s$X2,
+  xend = pc$x[, 1] * v[1, 1],  
+  yend = pc$x[, 1] * v[2, 1]
+)
+ss_perp <- sum(pc$x[, 2]^2)
+
+p2 <- base +
+  geom_segment(data = proj, aes(x = x, y = y, xend = xend, yend = yend),
+               colour = "purple", alpha = 0.6) +
+  geom_point(alpha = 1/3) +
+  geom_abline(slope = v[2, 1] / v[1, 1], intercept = 0, colour = "green") + #PC1
+  geom_abline(slope = v[2, 2] / v[1, 2], intercept = 0, colour = "red") + #PC2
+  labs(title = "PCA: minimise perpendicular distances to PC1")
+
+p1 + p2
+```
+
+
+### PCA practical example with the IRIS dataset
+
+Obtaining the PCs with the function prcomp()
+
+```{r}
+# we use 'scale. = TRUE' in prcomp to ensures variables with 
+# different units or scales are comparable.
+iris_pca <- prcomp(iris_quant, center = TRUE, scale. = TRUE)
+
+# View the summary to see how much variance is explained by each component.
+# This helps identify the "meaningful components".
+summary(iris_pca)
+```
+
+In the table above we can see the importance of each PC. For example, PC1 combines the information of all the variables capturing 72% (0.72 of the "Proportion of Variance row") of the total variance. PC2 captures 23% of the total variability, and so on.
+
+### Selecting the number of PCs
+
+After running a PCA, you get as many PCs, as dimensions (variables) you had originally. But, with all the variables re-organized throughout the PCs in order of variance explained. 
+
+So... where is the dimension reduction??
+
+For the `iris` dataset,if we select only the first two PCs, we will be considering 95.8% (0.9581 of the "Cumulative Proportion" row)of the total variance. That is only using two dimensions (variables) instead of four.
+
+There is the reduction, not on the method itself, but on your desicion of how many PCs to retain.
+
+We can argue that keeping the first two dimensions on the iris_pca we captured almost 100% of the total variability. But, is a vague criteria.
+
+One common rule, generally used, is the Kaiser criteria. It looks at the raw numbers used to get the proportion of the variance explained. These raw numbers are called eigenvalues. They are associated to the PCs in the same order. The first eigenvalue corresponds to the first PC an so on.  The Kaiser rule says "keep all the eigenvalues equal to or greater than 1"
+
+To look at the eigenvalues we can use the following code:
+
+```{r}
+get_eigenvalue(iris_pca) # this function belongs to the package factorextra
+
+
+```
+
+If we use the Kaiser criteria strictly, we would keep only the first PC, but the second eigenvalue is very close to 1 (0,91), so it can be argued that given the proximity to 1 we can keep the second too.
+
+Another general rule is to keep as many PCs needed to explain more than 80% of the total variance.
+
+The bottom line is that you need to assess each case individually. And more importantly, it has to make sense in the context of the research.
+
+Once you made the decision you have finally reduce your dimensionality. In this case we will keep the first two components.
+
+Imagine if your dataset has hundreds of variables and you can reduce the information only to two or three new variables (dimensions) that are the combination of all of them.
+
+One visual way to make the decision is using a screeplot. In it you can visualise the importance of each PC.
+
+```{r}
+fviz_screeplot(iris_pca, addlabels = T)
+
+```
+
+
+### How much each variable adds to each PC?
+
+Let's look inside the PCs. Each original variable has an specific contribution to each PC, these are called loadings.
+
+```{r}
+pca_loadings <- as.data.frame(iris_pca$rotation)
+
+pca_loadings
+```
+
+The PCs are constructs with "parts" of the information of the original variables, so you have a little bit of each on the PCs. The PCs are organised by importance, so PC1 will always be the one that captures most of the information, follow by PC 2 and so on.
+
+The `factoextra` package offers a function to quickly see the contribution of each variable.
+
+```{r}
+
+fviz_contrib(iris_pca, choice = "var", axes = 1) # axes can be change to other dimensions, 1 is default.
+
+```
+
+
+### How to visualise the data in the new dimensions?
+
+Because we chose to keep the fist two components we can now use them to create a biplot on these two new dimensions.
+
+```{r}
+
+# Each individual has a position (score) in the new dimensions we created, the PCs
+pca_data <- data.frame(iris_pca$x, Species = iris$Species)
+
+# Create a biplot to represent  the observations (points) both in the new space.
+ggplot(pca_data, aes(x = PC1, y = PC2)) +
+  geom_point(aes(color = Species), size = 3, alpha = 0.8) +
+  labs(
+    title = "PCA Ordination: Iris Species Structure",
+    subtitle = "Projecting 4 variables into 2 dimensions") +
+  scale_color_brewer(palette = "Set1") +
+  # How does each variable relate to the ordination of the points?
+  geom_segment(data = pca_loadings, 
+               aes(x = 0, y = 0, xend = PC1*2, yend = PC2*2),
+               arrow = arrow(length = unit(0.3, "cm")), 
+               color = "black", 
+               linewidth = 1) +
+  geom_text(data = pca_loadings,
+            aes(x = PC1*2.1, y = PC2*2.1, label = row.names(pca_loadings)))
+
+
+```
+
+The `factorextra` package also provide quick plotting functions
+
+```{r}
+fviz_pca_biplot(iris_pca)
+```
+
+## Exercises
+
+### Ex. 1
+
+Consider the dataset `mtcars.` Given that are all numerical, use PCA to reduce the dimensionality.
+
+How many components would you keep and why?
+
+```{r}
+data(mtcars)
+
+# your code goes here
+
+```
+
+### Ex. 2
+
+Use the first two PCs from Ex.1 to make a biplot. How much total variance is explained by them?
+
+What can you learn about the different car models and the variables that describe them?
+
+```{r}
+
+# your code goes here
+
+```
+
+### Ex. 3
+
+What variables are more influential in the PC1?
+
+```{r}
+
+# your code goes here
+
+```
+
+********************** ~~~~~~~~~~~~~~~~~~~ ****************************
+
+## Multiple categorical variables
+
+What happens if we have multiple categorical variables instead of numerical?
+
+We can use the same notions of integrating the information into fewer dimensions with categorical data.
+
+### The Titanic dataset
+
+Data originally collected by the British Board of Trade in their investigation of the famous sinking @Dawson2017. The variables are:
+
+ - 1	**Class**:	1st, 2nd, 3rd, Crew
+ - 2	**Sex**:	Male, Female
+ - 3	**Age**:	Child, Adult
+ - 4	**Survived**:	No, Yes
+
+```{r}
+titanic_expanded <- as_tibble(Titanic) |> 
+  uncount(weights = n)
+
+head(titanic_expanded)
+
+# you can also have a look at the levels on each variable
+
+summary(Titanic)
+
+```
+
+We learned about Correspondence Analysis (CA) when we created contingency tables between two categorical variables to study their association. Similarly we can create contingency tables for all the levels in all the categorical variables. This is call a **Burt table**.
+
+
+We will use the `burt()` function from the `GDAtools` package to build one.
+
+```{r}
+library(GDAtools)
+
+burt <- burt(titanic_expanded)
+```
+
+### CA recap
+
+we can now run CA on the Burt table
+
+```{r}
+burt_ca <- CA(burt, graph = FALSE)
+
+category_coords <- burt_ca$row$coord %>%
+  as_tibble(rownames = "category")
+
+category_coords %>%
+  ggplot(aes(x = `Dim 1`, y = `Dim 2`, label = category)) +
+  geom_point(color = "steelblue") +
+    geom_text(vjust = -0.5, size = 3) +
+  labs(title = "Correspondence Analysis",
+       x = "Dimension 1", y = "Dimension 2")
+```
+What can you learn from it?
+
+## Multiple CA
+
+Running `CA()` on the Burt matrix give us the coordinates (based on row/column profiles) but we do not have information on the individuals and how they relate to the levels on each variable.
+
+Another approach would be using the function `MCA()` from the `FactoMineR` package on what we will call the **indicator matrix**. Which acts as if each level, from each variable were a dummy variable.
+
+### building the indicator matrix
+
+We can build it using the following code to visualize it.
+
+```{r}
+IMx <- tab.disjonctif(as.data.frame(titanic_expanded))
+
+head(IMx)
+
+```
+Looking a the indicator matrix we can see that is a line per individual (passenger) coded as dummy variables for each level of each category. This way, we can have the individual information in the rows.
+
+### Running MCA()
+
+The function `MCA()` builds the indicator matrix for you. So, you just need to feed the raw expanded data. After, you are ready to plot. You can also see the contributions, not only for each variable
+
+```{r}
+res.mca <- MCA(titanic_expanded, graph = FALSE)
+
+fviz_mca_biplot(
+  res.mca,
+  addEllipses = TRUE,
+  habillage = "Survived",     # color individuals by survival
+  title = "Titanic MCA - Biplot (individuals + categories)"
+)
+
+fviz_mca_biplot(
+  res.mca,
+  addEllipses = TRUE,
+  habillage = "Class",     # color individuals by Class
+  title = "Titanic MCA - Biplot (individuals + categories)"
+)
+
+fviz_mca_biplot(
+  res.mca,
+  addEllipses = TRUE,
+  habillage = "Sex",     # color individuals by Sex
+  title = "Titanic MCA - Biplot (individuals + categories)"
+)
+
+fviz_mca_biplot(
+  res.mca,
+  addEllipses = TRUE,
+  habillage = "Age",     # color individuals by Age
+  title = "Titanic MCA - Biplot (individuals + categories)"
+)
+
+fviz_contrib(res.mca, choice = "var")
+
+```
+
+Coloring different categories we can see that 1st and 2nd Class are closer to survived "Yes", together with Female. One interesting case is the Females from the crew. The males crew members are close to the survived "No".
+
+Another pattern is that "Child"s are strongly structured to survival by "Class".
+
+You can practice recovering each element from the mca object with the `get_mca` functions and build your own plot with ggplot, to represent the different categories with color and shape together.
+
+```{r}
+ind_coords <- as.data.frame(get_mca_ind(res.mca)$coord)
+ind_coords$Survived <- titanic_expanded$Survived
+ind_coords$Sex      <- titanic_expanded$Sex
+```
+
+
+
+
+### Ex. 4
+
+The tea dataset are the answers of 300 people interviewed on questions to understand tea consumption. The first 18 answers relate to how tea is drank. Variables "age" and the last 16 are descriptive of the people interviewed. Use the consumption variables [,-c(19:36)] from the Tea dataset to run an MCA. What can you tell about "how" does people drink tea?
+
+```{r}
+
+# your code goes here
+
+```
+
+## Solutions
+
+### Ex. 1
+
+```{r}
+data("mtcars")
+mtcars_pca <- prcomp(mtcars, center = TRUE, scale. = TRUE)
+
+fviz_screeplot(mtcars_pca, addlabel = T)
+```
+I would keep the first two PCs as they capture over 80% of the total variance.
+
+### Ex. 2
+
+```{r}
+fviz_pca_biplot(mtcars_pca, repel = T)
+
+```
+Some of the more clear associations are that the Maserati Bora and FordPantera L are direction by the variable "carb" (Number of carburators) and "hp" (Gross horsepower). While the Camaro Z28 seems to be driven by a combination of "hp" and "cyl" (number of cylinders). In the opositte direction Mercedes's cars seem to be driven by "vs" (type of engine) and "qsec" (1/4 mile time)
+
+### Ex. 3
+
+```{r}
+rownames(mtcars_pca$rotation)[order(mtcars_pca$rotation[,1])]
+
+fviz_contrib(mtcars_pca, choice = "var")
+```
+The variables "cyl", "disp" and "mpg" are the ones that contribute the most to PC1
+
+### Ex. 4
+
+```{r}
+data(tea)
+
+tea_MCA <- MCA(tea[,-c(19:36)], graph = FALSE)
+
+fviz_mca_biplot(
+  tea_MCA,
+  habillage = "how",
+  addEllipses = TRUE,
+  title = "Tea MCA - Biplot (individuals + categories)"
+)
+
+```
+One of the most visulally clear associations is that people that have their tea unpackaged, seem to be mostly the people that have their tea in a teashop.
+
+## Multivariate Analysis Toolbox
+
+Now that you made it to the end of this workshop we welcome you to the **Multiverse**. Here are some other analysis that you can explore in the future for multivariate analysis.
+
+### Linear Discriminant Analysis (LDA)
+
+Linear Discriminant Analysis is closely related to PCA, but with one key
+difference: PCA looks for the directions along which the data vary the most,whereas LDA uses known group labels and looks for the directions that best **separate the groups**. It does this by finding linear combinations of the original variables (the discriminant functions) that maximise the variation between group means relative to the variation within groups. These functions can be used in two ways: descriptively, to see which variables distinguish the groups and to plot the observations in a low-dimensional space where the groups are as distinct as possible; and predictively, to classify new observations into one of the groups. LDA assumes that the variables are roughly multivariate normal within each group and that all groups share the same covariance matrix; when that last assumption is doubtful, Quadratic Discriminant Analysis (QDA) is the usual alternative. In R, the standard implementation is `MASS::lda()`. You can read more [here](https://hastie.su.domains/ISLR2/ISLRv2_corrected_June_2023.pdf.download.html) Chapter 4, section 4.1.
+
+### Multidimensional scaling
+
+Multidimensional Scaling (MDS) is a very flexible technique. It starts from the *distances* (or dissimilarities) between individuals, calculated from the multiple variables measured on them. You can equally think of these as similarities: the closer two individuals' values are across the dataset, the more similar they are. MDS then places the individuals in a low-dimensional space (usually 2D) so that similar individuals end up close together and dissimilar ones far apart.
+
+The version we recommend here, Principal Coordinates Analysis (PCoA, @gower1966) via `cmdscale()` (`?cmdscale`), works much like PCA: the axes are ordered by how much of the variation they capture, which is given by their eigenvalues.
+
+Because MDS works only on the distance matrix, it can handle numerical,
+categorical or mixed data, provided you choose a suitable distance (for
+example, Euclidean for numerical data or Gower's distance for mixed data,
+via `cluster::daisy()`). This choice is the main decision you will have to make. You can read more [here](https://www.gbv.de/dms/goettingen/213795116.pdf)
+
+
+
+# References
