@@ -6,8 +6,8 @@
 <script src="../site_libs/quarto-html/tippy.umd.min.js"></script>
 <link href="../site_libs/quarto-html/tippy.css" rel="stylesheet">
 <link href="../site_libs/quarto-html/light-border.css" rel="stylesheet">
-<link href="../site_libs/quarto-html/quarto-syntax-highlighting-bf27225e3a48a9273f3daa8f8e829971.css" rel="stylesheet" id="quarto-text-highlighting-styles"><meta charset="utf-8">
-  <meta name="generator" content="quarto-1.10.19">
+<link href="../site_libs/quarto-html/quarto-syntax-highlighting-7f8f88aac4f3542376d5c11b86a4c14d.css" rel="stylesheet" id="quarto-text-highlighting-styles"><meta charset="utf-8">
+  <meta name="generator" content="quarto-1.9.37">
 
   <title>161250 Data Analysis – Exploratory Data Analysis (EDA)</title>
   <meta name="apple-mobile-web-app-capable" content="yes">
@@ -19,13 +19,10 @@
     /* Default styles provided by pandoc.
     ** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
     */
+    code{white-space: pre-wrap;}
     span.smallcaps{font-variant: small-caps;}
-    div.columns{display: flex; gap: 1.5em;}
-    div.column{flex: auto;}
-    @media screen {
-    div.columns{gap: min(4vw, 1.5em);}
-    div.column{overflow-x: auto;}
-    }
+    div.columns{display: flex; gap: min(4vw, 1.5em);}
+    div.column{flex: auto; overflow-x: auto;}
     div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
     ul.task-list{list-style: none;}
     ul.task-list li input[type="checkbox"] {
@@ -193,23 +190,14 @@
     }
   </style>
   <link href="../site_libs/htmltools-fill-0.5.9/fill.css" rel="stylesheet">
-
   <script src="../site_libs/htmlwidgets-1.6.4/htmlwidgets.js"></script>
-
   <script src="../site_libs/plotly-binding-4.12.1/plotly.js"></script>
-
   <script src="../site_libs/typedarray-0.1/typedarray.min.js"></script>
-
   <script src="../site_libs/jquery-3.5.1/jquery.min.js"></script>
-
   <link href="../site_libs/crosstalk-1.2.2/css/crosstalk.min.css" rel="stylesheet">
-
   <script src="../site_libs/crosstalk-1.2.2/js/crosstalk.min.js"></script>
-
   <link href="../site_libs/plotly-htmlwidgets-css-2.25.2/plotly-htmlwidgets.css" rel="stylesheet">
-
   <script src="../site_libs/plotly-main-2.25.2/plotly-latest.min.js"></script>
-
 </head>
 <body class="quarto-light">
   <div class="reveal">
@@ -257,8 +245,8 @@
 <h2>Tea data</h2>
 <p>Data from 300 individuals’ tea-drinking habits (18 questions), perceptions (12 questions), and personal details (4 questions).</p>
 <div class="cell" data-layout-align="center">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb1"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb1-1"><a aria-label="1"></a><span class="fu">data</span>(tea, <span class="at">package =</span> <span class="st">"FactoMineR"</span>)</span>
-<span id="cb1-2"><a aria-label="2"></a><span class="fu">glimpse</span>(tea)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb1"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb1-1"><a></a><span class="fu">data</span>(tea, <span class="at">package =</span> <span class="st">"FactoMineR"</span>)</span>
+<span id="cb1-2"><a></a><span class="fu">glimpse</span>(tea)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
 <pre><code>Rows: 300
 Columns: 36
@@ -305,9 +293,9 @@ $ effect.on.health &lt;fct&gt; No.effect on health, No.effect on health, No.effe
 <h2>Bar charts — one variable</h2>
 <div class="cell custom4060 columns column-output-location" data-layout-align="center">
 <div class="column">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb3"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb3-1"><a aria-label="1"></a><span class="fu">ggplot</span>(tea) <span class="sc">+</span></span>
-<span id="cb3-2"><a aria-label="2"></a>  <span class="fu">geom_bar</span>(<span class="fu">aes</span>(<span class="at">x =</span> price)) <span class="sc">+</span> </span>
-<span id="cb3-3"><a aria-label="3"></a>  <span class="fu">ggtitle</span>(<span class="st">"Bar chart"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb3"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb3-1"><a></a><span class="fu">ggplot</span>(tea) <span class="sc">+</span></span>
+<span id="cb3-2"><a></a>  <span class="fu">geom_bar</span>(<span class="fu">aes</span>(<span class="at">x =</span> price)) <span class="sc">+</span> </span>
+<span id="cb3-3"><a></a>  <span class="fu">ggtitle</span>(<span class="st">"Bar chart"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div><div class="column">
 <div class="cell-output-display">
 <div class="quarto-figure quarto-figure-center">
@@ -322,11 +310,11 @@ $ effect.on.health &lt;fct&gt; No.effect on health, No.effect on health, No.effe
 <h2>Bar charts — two variables</h2>
 <div class="cell custom4060 columns column-output-location" data-layout-align="center">
 <div class="column">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb4"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb4-1"><a aria-label="1"></a><span class="fu">ggplot</span>(tea) <span class="sc">+</span></span>
-<span id="cb4-2"><a aria-label="2"></a>  <span class="fu">geom_bar</span>(</span>
-<span id="cb4-3"><a aria-label="3"></a>    <span class="fu">aes</span>(<span class="at">x =</span> price, <span class="at">fill =</span> where)</span>
-<span id="cb4-4"><a aria-label="4"></a>    ) <span class="sc">+</span> </span>
-<span id="cb4-5"><a aria-label="5"></a>  <span class="fu">ggtitle</span>(<span class="st">"Stacked bar chart"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb4"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb4-1"><a></a><span class="fu">ggplot</span>(tea) <span class="sc">+</span></span>
+<span id="cb4-2"><a></a>  <span class="fu">geom_bar</span>(</span>
+<span id="cb4-3"><a></a>    <span class="fu">aes</span>(<span class="at">x =</span> price, <span class="at">fill =</span> where)</span>
+<span id="cb4-4"><a></a>    ) <span class="sc">+</span> </span>
+<span id="cb4-5"><a></a>  <span class="fu">ggtitle</span>(<span class="st">"Stacked bar chart"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div><div class="column">
 <div class="cell-output-display">
 <div class="quarto-figure quarto-figure-center">
@@ -338,12 +326,12 @@ $ effect.on.health &lt;fct&gt; No.effect on health, No.effect on health, No.effe
 </div></div>
 <div class="cell custom4060 columns column-output-location" data-layout-align="center">
 <div class="column">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb5"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb5-1"><a aria-label="1"></a><span class="fu">ggplot</span>(tea) <span class="sc">+</span></span>
-<span id="cb5-2"><a aria-label="2"></a>  <span class="fu">geom_bar</span>(</span>
-<span id="cb5-3"><a aria-label="3"></a>    <span class="fu">aes</span>(<span class="at">x =</span> price, <span class="at">fill =</span> where), </span>
-<span id="cb5-4"><a aria-label="4"></a>    <span class="at">position =</span> <span class="st">"dodge"</span></span>
-<span id="cb5-5"><a aria-label="5"></a>    ) <span class="sc">+</span></span>
-<span id="cb5-6"><a aria-label="6"></a>  <span class="fu">ggtitle</span>(<span class="st">"Clustered bar chart"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb5"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb5-1"><a></a><span class="fu">ggplot</span>(tea) <span class="sc">+</span></span>
+<span id="cb5-2"><a></a>  <span class="fu">geom_bar</span>(</span>
+<span id="cb5-3"><a></a>    <span class="fu">aes</span>(<span class="at">x =</span> price, <span class="at">fill =</span> where), </span>
+<span id="cb5-4"><a></a>    <span class="at">position =</span> <span class="st">"dodge"</span></span>
+<span id="cb5-5"><a></a>    ) <span class="sc">+</span></span>
+<span id="cb5-6"><a></a>  <span class="fu">ggtitle</span>(<span class="st">"Clustered bar chart"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div><div class="column">
 <div class="cell-output-display">
 <div class="quarto-figure quarto-figure-center">
@@ -358,12 +346,12 @@ $ effect.on.health &lt;fct&gt; No.effect on health, No.effect on health, No.effe
 <h2>Bar charts - flipped</h2>
 <div class="cell custom4060 columns column-output-location" data-layout-align="center">
 <div class="column">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb6"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb6-1"><a aria-label="1"></a><span class="fu">ggplot</span>(tea) <span class="sc">+</span></span>
-<span id="cb6-2"><a aria-label="2"></a>  <span class="fu">geom_bar</span>(</span>
-<span id="cb6-3"><a aria-label="3"></a>    <span class="fu">aes</span>(<span class="at">x =</span> price, <span class="at">fill =</span> where)</span>
-<span id="cb6-4"><a aria-label="4"></a>    ) <span class="sc">+</span> </span>
-<span id="cb6-5"><a aria-label="5"></a>  <span class="fu">ggtitle</span>(<span class="st">"Stacked bar chart"</span>) <span class="sc">+</span></span>
-<span id="cb6-6"><a aria-label="6"></a>  <span class="fu">coord_flip</span>()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb6"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb6-1"><a></a><span class="fu">ggplot</span>(tea) <span class="sc">+</span></span>
+<span id="cb6-2"><a></a>  <span class="fu">geom_bar</span>(</span>
+<span id="cb6-3"><a></a>    <span class="fu">aes</span>(<span class="at">x =</span> price, <span class="at">fill =</span> where)</span>
+<span id="cb6-4"><a></a>    ) <span class="sc">+</span> </span>
+<span id="cb6-5"><a></a>  <span class="fu">ggtitle</span>(<span class="st">"Stacked bar chart"</span>) <span class="sc">+</span></span>
+<span id="cb6-6"><a></a>  <span class="fu">coord_flip</span>()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div><div class="column">
 <div class="cell-output-display">
 <div class="quarto-figure quarto-figure-center">
@@ -375,13 +363,13 @@ $ effect.on.health &lt;fct&gt; No.effect on health, No.effect on health, No.effe
 </div></div>
 <div class="cell custom4060 columns column-output-location" data-layout-align="center">
 <div class="column">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb7"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb7-1"><a aria-label="1"></a><span class="fu">ggplot</span>(tea) <span class="sc">+</span></span>
-<span id="cb7-2"><a aria-label="2"></a>  <span class="fu">geom_bar</span>(</span>
-<span id="cb7-3"><a aria-label="3"></a>    <span class="fu">aes</span>(<span class="at">x =</span> price, <span class="at">fill =</span> where), </span>
-<span id="cb7-4"><a aria-label="4"></a>    <span class="at">position =</span> <span class="st">"dodge"</span></span>
-<span id="cb7-5"><a aria-label="5"></a>    ) <span class="sc">+</span></span>
-<span id="cb7-6"><a aria-label="6"></a>  <span class="fu">ggtitle</span>(<span class="st">"Clustered bar chart"</span>) <span class="sc">+</span></span>
-<span id="cb7-7"><a aria-label="7"></a>  <span class="fu">coord_flip</span>()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb7"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb7-1"><a></a><span class="fu">ggplot</span>(tea) <span class="sc">+</span></span>
+<span id="cb7-2"><a></a>  <span class="fu">geom_bar</span>(</span>
+<span id="cb7-3"><a></a>    <span class="fu">aes</span>(<span class="at">x =</span> price, <span class="at">fill =</span> where), </span>
+<span id="cb7-4"><a></a>    <span class="at">position =</span> <span class="st">"dodge"</span></span>
+<span id="cb7-5"><a></a>    ) <span class="sc">+</span></span>
+<span id="cb7-6"><a></a>  <span class="fu">ggtitle</span>(<span class="st">"Clustered bar chart"</span>) <span class="sc">+</span></span>
+<span id="cb7-7"><a></a>  <span class="fu">coord_flip</span>()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div><div class="column">
 <div class="cell-output-display">
 <div class="quarto-figure quarto-figure-center">
@@ -396,11 +384,11 @@ $ effect.on.health &lt;fct&gt; No.effect on health, No.effect on health, No.effe
 <h2>Pie charts (yeah nah)</h2>
 <div class="cell custom3070 columns column-output-location" data-layout-align="center">
 <div class="column">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb8"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb8-1"><a aria-label="1"></a><span class="fu">ggplot</span>(tea) <span class="sc">+</span></span>
-<span id="cb8-2"><a aria-label="2"></a>  <span class="fu">aes</span>(<span class="at">x =</span> <span class="st">""</span>, <span class="at">fill =</span> price) <span class="sc">+</span></span>
-<span id="cb8-3"><a aria-label="3"></a>  <span class="fu">geom_bar</span>() <span class="sc">+</span></span>
-<span id="cb8-4"><a aria-label="4"></a>  <span class="fu">coord_polar</span>(<span class="st">"y"</span>) <span class="sc">+</span> </span>
-<span id="cb8-5"><a aria-label="5"></a>  <span class="fu">xlab</span>(<span class="st">""</span>) <span class="sc">+</span> <span class="fu">ylab</span>(<span class="st">""</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb8"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb8-1"><a></a><span class="fu">ggplot</span>(tea) <span class="sc">+</span></span>
+<span id="cb8-2"><a></a>  <span class="fu">aes</span>(<span class="at">x =</span> <span class="st">""</span>, <span class="at">fill =</span> price) <span class="sc">+</span></span>
+<span id="cb8-3"><a></a>  <span class="fu">geom_bar</span>() <span class="sc">+</span></span>
+<span id="cb8-4"><a></a>  <span class="fu">coord_polar</span>(<span class="st">"y"</span>) <span class="sc">+</span> </span>
+<span id="cb8-5"><a></a>  <span class="fu">xlab</span>(<span class="st">""</span>) <span class="sc">+</span> <span class="fu">ylab</span>(<span class="st">""</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div><div class="column">
 <div class="cell-output-display">
 <div class="quarto-figure quarto-figure-center">
@@ -412,10 +400,10 @@ $ effect.on.health &lt;fct&gt; No.effect on health, No.effect on health, No.effe
 </div></div>
 <div class="cell custom3070 columns column-output-location" data-layout-align="center">
 <div class="column">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb9"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb9-1"><a aria-label="1"></a><span class="fu">ggplot</span>(tea) <span class="sc">+</span></span>
-<span id="cb9-2"><a aria-label="2"></a>  <span class="fu">aes</span>(<span class="at">x =</span> price) <span class="sc">+</span></span>
-<span id="cb9-3"><a aria-label="3"></a>  <span class="fu">geom_bar</span>() <span class="sc">+</span></span>
-<span id="cb9-4"><a aria-label="4"></a>  <span class="fu">coord_flip</span>()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb9"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb9-1"><a></a><span class="fu">ggplot</span>(tea) <span class="sc">+</span></span>
+<span id="cb9-2"><a></a>  <span class="fu">aes</span>(<span class="at">x =</span> price) <span class="sc">+</span></span>
+<span id="cb9-3"><a></a>  <span class="fu">geom_bar</span>() <span class="sc">+</span></span>
+<span id="cb9-4"><a></a>  <span class="fu">coord_flip</span>()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div><div class="column">
 <div class="cell-output-display">
 <div class="quarto-figure quarto-figure-center">
@@ -430,11 +418,11 @@ $ effect.on.health &lt;fct&gt; No.effect on health, No.effect on health, No.effe
 <h2>Pie charts (yeah nah)</h2>
 <div class="cell custom3070 columns column-output-location" data-layout-align="center">
 <div class="column">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb10"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb10-1"><a aria-label="1"></a><span class="fu">ggplot</span>(tea) <span class="sc">+</span></span>
-<span id="cb10-2"><a aria-label="2"></a>  <span class="fu">aes</span>(<span class="at">x =</span> <span class="st">""</span>, <span class="at">fill =</span> price) <span class="sc">+</span></span>
-<span id="cb10-3"><a aria-label="3"></a>  <span class="fu">geom_bar</span>() <span class="sc">+</span></span>
-<span id="cb10-4"><a aria-label="4"></a>  <span class="fu">coord_polar</span>(<span class="st">"y"</span>) <span class="sc">+</span> </span>
-<span id="cb10-5"><a aria-label="5"></a>  <span class="fu">xlab</span>(<span class="st">""</span>) <span class="sc">+</span> <span class="fu">ylab</span>(<span class="st">""</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb10"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb10-1"><a></a><span class="fu">ggplot</span>(tea) <span class="sc">+</span></span>
+<span id="cb10-2"><a></a>  <span class="fu">aes</span>(<span class="at">x =</span> <span class="st">""</span>, <span class="at">fill =</span> price) <span class="sc">+</span></span>
+<span id="cb10-3"><a></a>  <span class="fu">geom_bar</span>() <span class="sc">+</span></span>
+<span id="cb10-4"><a></a>  <span class="fu">coord_polar</span>(<span class="st">"y"</span>) <span class="sc">+</span> </span>
+<span id="cb10-5"><a></a>  <span class="fu">xlab</span>(<span class="st">""</span>) <span class="sc">+</span> <span class="fu">ylab</span>(<span class="st">""</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div><div class="column">
 <div class="cell-output-display">
 <div class="quarto-figure quarto-figure-center">
@@ -456,13 +444,13 @@ $ effect.on.health &lt;fct&gt; No.effect on health, No.effect on health, No.effe
 <p>Often used to display experimental design data; not great for very small datasets (&lt;20)</p>
 <div class="cell custom4050 columns column-output-location" data-layout-align="center">
 <div class="column">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb11"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb11-1"><a aria-label="1"></a><span class="fu">data</span>(Animals, <span class="at">package =</span> <span class="st">"MASS"</span>)</span>
-<span id="cb11-2"><a aria-label="2"></a></span>
-<span id="cb11-3"><a aria-label="3"></a><span class="fu">ggplot</span>(Animals) <span class="sc">+</span></span>
-<span id="cb11-4"><a aria-label="4"></a>  <span class="fu">aes</span>(<span class="at">x =</span> brain) <span class="sc">+</span> </span>
-<span id="cb11-5"><a aria-label="5"></a>  <span class="fu">geom_dotplot</span>() <span class="sc">+</span> </span>
-<span id="cb11-6"><a aria-label="6"></a>  <span class="fu">scale_y_continuous</span>(<span class="cn">NULL</span>, <span class="at">breaks =</span> <span class="cn">NULL</span>) <span class="sc">+</span></span>
-<span id="cb11-7"><a aria-label="7"></a>  <span class="fu">ggtitle</span>(<span class="st">"Dotplot"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb11"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb11-1"><a></a><span class="fu">data</span>(Animals, <span class="at">package =</span> <span class="st">"MASS"</span>)</span>
+<span id="cb11-2"><a></a></span>
+<span id="cb11-3"><a></a><span class="fu">ggplot</span>(Animals) <span class="sc">+</span></span>
+<span id="cb11-4"><a></a>  <span class="fu">aes</span>(<span class="at">x =</span> brain) <span class="sc">+</span> </span>
+<span id="cb11-5"><a></a>  <span class="fu">geom_dotplot</span>() <span class="sc">+</span> </span>
+<span id="cb11-6"><a></a>  <span class="fu">scale_y_continuous</span>(<span class="cn">NULL</span>, <span class="at">breaks =</span> <span class="cn">NULL</span>) <span class="sc">+</span></span>
+<span id="cb11-7"><a></a>  <span class="fu">ggtitle</span>(<span class="st">"Dotplot"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div><div class="column">
 <div class="cell-output-display">
 <div class="quarto-figure quarto-figure-center">
@@ -479,21 +467,21 @@ $ effect.on.health &lt;fct&gt; No.effect on health, No.effect on health, No.effe
 <p>Often used to display experimental design data; not great for very small datasets (&lt;20)</p>
 <div class="cell custom4050 columns column-output-location" data-layout-align="center">
 <div class="column">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb12"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb12-1"><a aria-label="1"></a><span class="fu">data</span>(Animals, <span class="at">package =</span> <span class="st">"MASS"</span>)</span>
-<span id="cb12-2"><a aria-label="2"></a></span>
-<span id="cb12-3"><a aria-label="3"></a>Animals <span class="sc">|&gt;</span> </span>
-<span id="cb12-4"><a aria-label="4"></a>  <span class="fu">mutate</span>(</span>
-<span id="cb12-5"><a aria-label="5"></a>    <span class="at">Animal =</span> <span class="fu">fct_reorder</span>(</span>
-<span id="cb12-6"><a aria-label="6"></a>      <span class="fu">rownames</span>(Animals), </span>
-<span id="cb12-7"><a aria-label="7"></a>      brain )</span>
-<span id="cb12-8"><a aria-label="8"></a>    ) <span class="sc">|&gt;</span> </span>
-<span id="cb12-9"><a aria-label="9"></a>  <span class="fu">ggplot</span>() <span class="sc">+</span></span>
-<span id="cb12-10"><a aria-label="10"></a>  <span class="fu">aes</span>( <span class="at">y =</span> Animal, </span>
-<span id="cb12-11"><a aria-label="11"></a>       <span class="at">x =</span> brain</span>
-<span id="cb12-12"><a aria-label="12"></a>       ) <span class="sc">+</span> </span>
-<span id="cb12-13"><a aria-label="13"></a>  <span class="fu">geom_point</span>() <span class="sc">+</span> </span>
-<span id="cb12-14"><a aria-label="14"></a>  <span class="fu">ylab</span>(<span class="st">"Animal"</span>) <span class="sc">+</span> </span>
-<span id="cb12-15"><a aria-label="15"></a>  <span class="fu">ggtitle</span>(<span class="st">"Strip chart"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb12"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb12-1"><a></a><span class="fu">data</span>(Animals, <span class="at">package =</span> <span class="st">"MASS"</span>)</span>
+<span id="cb12-2"><a></a></span>
+<span id="cb12-3"><a></a>Animals <span class="sc">|&gt;</span> </span>
+<span id="cb12-4"><a></a>  <span class="fu">mutate</span>(</span>
+<span id="cb12-5"><a></a>    <span class="at">Animal =</span> <span class="fu">fct_reorder</span>(</span>
+<span id="cb12-6"><a></a>      <span class="fu">rownames</span>(Animals), </span>
+<span id="cb12-7"><a></a>      brain )</span>
+<span id="cb12-8"><a></a>    ) <span class="sc">|&gt;</span> </span>
+<span id="cb12-9"><a></a>  <span class="fu">ggplot</span>() <span class="sc">+</span></span>
+<span id="cb12-10"><a></a>  <span class="fu">aes</span>( <span class="at">y =</span> Animal, </span>
+<span id="cb12-11"><a></a>       <span class="at">x =</span> brain</span>
+<span id="cb12-12"><a></a>       ) <span class="sc">+</span> </span>
+<span id="cb12-13"><a></a>  <span class="fu">geom_point</span>() <span class="sc">+</span> </span>
+<span id="cb12-14"><a></a>  <span class="fu">ylab</span>(<span class="st">"Animal"</span>) <span class="sc">+</span> </span>
+<span id="cb12-15"><a></a>  <span class="fu">ggtitle</span>(<span class="st">"Strip chart"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div><div class="column">
 <div class="cell-output-display">
 <div class="quarto-figure quarto-figure-center">
@@ -509,15 +497,15 @@ $ effect.on.health &lt;fct&gt; No.effect on health, No.effect on health, No.effe
 <p>Divide the data range into “bins”, count the occurrences in each bin, and make a bar chart.</p>
 <p>Y-axis can show raw counts, relative frequencies, or densities</p>
 <div class="cell" data-layout-align="center">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb13"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb13-1"><a aria-label="1"></a><span class="fu">set.seed</span>(<span class="dv">1234</span>); dfm <span class="ot">&lt;-</span> <span class="fu">data.frame</span>(<span class="at">X =</span> <span class="fu">rnorm</span>(<span class="dv">50</span>, <span class="dv">100</span>))</span>
-<span id="cb13-2"><a aria-label="2"></a></span>
-<span id="cb13-3"><a aria-label="3"></a>p1 <span class="ot">&lt;-</span> <span class="fu">ggplot</span>(dfm, <span class="fu">aes</span>(X)) <span class="sc">+</span> <span class="fu">geom_histogram</span>(<span class="at">bins =</span> <span class="dv">20</span>) <span class="sc">+</span> <span class="fu">ylab</span>(<span class="st">"count"</span>) <span class="sc">+</span> <span class="fu">ggtitle</span>(<span class="st">"Frequency histogram"</span>, <span class="st">"Heights of the bars sum to n"</span>)</span>
-<span id="cb13-4"><a aria-label="4"></a>p2 <span class="ot">&lt;-</span> <span class="fu">ggplot</span>(dfm) <span class="sc">+</span> <span class="fu">aes</span>(<span class="at">x =</span> X, <span class="at">y =</span> <span class="fu">after_stat</span>(count<span class="sc">/</span><span class="fu">sum</span>(count))) <span class="sc">+</span> <span class="fu">geom_histogram</span>(<span class="at">bins =</span> <span class="dv">20</span>) <span class="sc">+</span> <span class="fu">ylab</span>(<span class="st">"relative frequency"</span>) <span class="sc">+</span></span>
-<span id="cb13-5"><a aria-label="5"></a>  <span class="fu">ggtitle</span>(<span class="st">"Relative frequency histogram"</span>, <span class="st">"Heights sum to 1"</span>)</span>
-<span id="cb13-6"><a aria-label="6"></a>p3 <span class="ot">&lt;-</span> <span class="fu">ggplot</span>(dfm) <span class="sc">+</span> <span class="fu">aes</span>(<span class="at">x =</span> X, <span class="at">y =</span> <span class="fu">after_stat</span>(density)) <span class="sc">+</span> <span class="fu">geom_histogram</span>(<span class="at">bins =</span> <span class="dv">20</span>) <span class="sc">+</span> </span>
-<span id="cb13-7"><a aria-label="7"></a>  <span class="fu">ggtitle</span>(<span class="st">"Density histogram"</span>,<span class="st">"Heights x widths sum to 1"</span>)</span>
-<span id="cb13-8"><a aria-label="8"></a></span>
-<span id="cb13-9"><a aria-label="9"></a><span class="fu">library</span>(patchwork); p1<span class="sc">+</span>p2<span class="sc">+</span>p3</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb13"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb13-1"><a></a><span class="fu">set.seed</span>(<span class="dv">1234</span>); dfm <span class="ot">&lt;-</span> <span class="fu">data.frame</span>(<span class="at">X =</span> <span class="fu">rnorm</span>(<span class="dv">50</span>, <span class="dv">100</span>))</span>
+<span id="cb13-2"><a></a></span>
+<span id="cb13-3"><a></a>p1 <span class="ot">&lt;-</span> <span class="fu">ggplot</span>(dfm, <span class="fu">aes</span>(X)) <span class="sc">+</span> <span class="fu">geom_histogram</span>(<span class="at">bins =</span> <span class="dv">20</span>) <span class="sc">+</span> <span class="fu">ylab</span>(<span class="st">"count"</span>) <span class="sc">+</span> <span class="fu">ggtitle</span>(<span class="st">"Frequency histogram"</span>, <span class="st">"Heights of the bars sum to n"</span>)</span>
+<span id="cb13-4"><a></a>p2 <span class="ot">&lt;-</span> <span class="fu">ggplot</span>(dfm) <span class="sc">+</span> <span class="fu">aes</span>(<span class="at">x =</span> X, <span class="at">y =</span> <span class="fu">after_stat</span>(count<span class="sc">/</span><span class="fu">sum</span>(count))) <span class="sc">+</span> <span class="fu">geom_histogram</span>(<span class="at">bins =</span> <span class="dv">20</span>) <span class="sc">+</span> <span class="fu">ylab</span>(<span class="st">"relative frequency"</span>) <span class="sc">+</span></span>
+<span id="cb13-5"><a></a>  <span class="fu">ggtitle</span>(<span class="st">"Relative frequency histogram"</span>, <span class="st">"Heights sum to 1"</span>)</span>
+<span id="cb13-6"><a></a>p3 <span class="ot">&lt;-</span> <span class="fu">ggplot</span>(dfm) <span class="sc">+</span> <span class="fu">aes</span>(<span class="at">x =</span> X, <span class="at">y =</span> <span class="fu">after_stat</span>(density)) <span class="sc">+</span> <span class="fu">geom_histogram</span>(<span class="at">bins =</span> <span class="dv">20</span>) <span class="sc">+</span> </span>
+<span id="cb13-7"><a></a>  <span class="fu">ggtitle</span>(<span class="st">"Density histogram"</span>,<span class="st">"Heights x widths sum to 1"</span>)</span>
+<span id="cb13-8"><a></a></span>
+<span id="cb13-9"><a></a><span class="fu">library</span>(patchwork); p1<span class="sc">+</span>p2<span class="sc">+</span>p3</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 
 </div>
 <img data-src="3-eda_files/figure-revealjs/unnamed-chunk-12-1.png" class="quarto-figure quarto-figure-center r-stretch" width="1152"></section>
@@ -527,9 +515,9 @@ $ effect.on.health &lt;fct&gt; No.effect on health, No.effect on health, No.effe
 <div class="column">
 <p><strong>Histogram</strong><br>a coarse visualisation of the distribution</p>
 <div class="cell" data-layout-align="center">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb14"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb14-1"><a aria-label="1"></a><span class="fu">ggplot</span>(vital) <span class="sc">+</span> <span class="fu">aes</span>(Life_female) <span class="sc">+</span> </span>
-<span id="cb14-2"><a aria-label="2"></a>  <span class="fu">geom_histogram</span>(<span class="at">bins =</span> <span class="dv">12</span>) <span class="sc">+</span></span>
-<span id="cb14-3"><a aria-label="3"></a>  <span class="fu">geom_freqpoly</span>(<span class="at">bins =</span> <span class="dv">12</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb14"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb14-1"><a></a><span class="fu">ggplot</span>(vital) <span class="sc">+</span> <span class="fu">aes</span>(Life_female) <span class="sc">+</span> </span>
+<span id="cb14-2"><a></a>  <span class="fu">geom_histogram</span>(<span class="at">bins =</span> <span class="dv">12</span>) <span class="sc">+</span></span>
+<span id="cb14-3"><a></a>  <span class="fu">geom_freqpoly</span>(<span class="at">bins =</span> <span class="dv">12</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output-display">
 <div class="quarto-figure quarto-figure-center">
 <figure>
@@ -541,9 +529,9 @@ $ effect.on.health &lt;fct&gt; No.effect on health, No.effect on health, No.effe
 </div><div class="column">
 <p><strong>Kernel density</strong><br>a smooth approximation of the density</p>
 <div class="cell" data-layout-align="center">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb15"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb15-1"><a aria-label="1"></a><span class="fu">ggplot</span>(vital) <span class="sc">+</span> <span class="fu">aes</span>(Life_female) <span class="sc">+</span></span>
-<span id="cb15-2"><a aria-label="2"></a>  <span class="fu">geom_histogram</span>(<span class="at">bins =</span> <span class="dv">12</span>, <span class="fu">aes</span>(<span class="at">y =</span> <span class="fu">after_stat</span>(density))) <span class="sc">+</span> </span>
-<span id="cb15-3"><a aria-label="3"></a>  <span class="fu">geom_density</span>()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb15"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb15-1"><a></a><span class="fu">ggplot</span>(vital) <span class="sc">+</span> <span class="fu">aes</span>(Life_female) <span class="sc">+</span></span>
+<span id="cb15-2"><a></a>  <span class="fu">geom_histogram</span>(<span class="at">bins =</span> <span class="dv">12</span>, <span class="fu">aes</span>(<span class="at">y =</span> <span class="fu">after_stat</span>(density))) <span class="sc">+</span> </span>
+<span id="cb15-3"><a></a>  <span class="fu">geom_density</span>()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output-display">
 <div class="quarto-figure quarto-figure-center">
 <figure>
@@ -589,13 +577,13 @@ $ effect.on.health &lt;fct&gt; No.effect on health, No.effect on health, No.effe
 <h2>Five-number summary</h2>
 <p><code>Minimum</code>, <code>lower hinge</code>, <code>median</code>, <code>upper hinge</code> and <code>maximum</code></p>
 <div class="cell" data-layout-align="center">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb16"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb16-1"><a aria-label="1"></a><span class="fu">set.seed</span>(<span class="dv">1234</span>)</span>
-<span id="cb16-2"><a aria-label="2"></a>my.data <span class="ot">&lt;-</span> <span class="fu">rnorm</span>(<span class="dv">50</span>, <span class="dv">100</span>)</span>
-<span id="cb16-3"><a aria-label="3"></a><span class="fu">fivenum</span>(my.data)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb16"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb16-1"><a></a><span class="fu">set.seed</span>(<span class="dv">1234</span>)</span>
+<span id="cb16-2"><a></a>my.data <span class="ot">&lt;-</span> <span class="fu">rnorm</span>(<span class="dv">50</span>, <span class="dv">100</span>)</span>
+<span id="cb16-3"><a></a><span class="fu">fivenum</span>(my.data)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
 <pre><code>[1]  97.65430  99.00566  99.46477  99.98486 102.41584</code></pre>
 </div>
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb18"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb18-1"><a aria-label="1"></a><span class="fu">summary</span>(my.data)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb18"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb18-1"><a></a><span class="fu">summary</span>(my.data)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
 <pre><code>   Min. 1st Qu.  Median    Mean 3rd Qu.    Max. 
   97.65   99.01   99.46   99.55   99.96  102.42 </code></pre>
@@ -618,15 +606,15 @@ $ effect.on.health &lt;fct&gt; No.effect on health, No.effect on health, No.effe
 </ul>
 <div class="cell custom3070 columns column-output-location" data-layout-align="center">
 <div class="column">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb20"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb20-1"><a aria-label="1"></a><span class="fu">set.seed</span>(<span class="dv">123</span>)</span>
-<span id="cb20-2"><a aria-label="2"></a></span>
-<span id="cb20-3"><a aria-label="3"></a>d <span class="ot">&lt;-</span> <span class="fu">data.frame</span>(</span>
-<span id="cb20-4"><a aria-label="4"></a>  <span class="at">x =</span> <span class="fu">rnorm</span>(<span class="dv">50</span>, <span class="dv">100</span>)</span>
-<span id="cb20-5"><a aria-label="5"></a>  )</span>
-<span id="cb20-6"><a aria-label="6"></a></span>
-<span id="cb20-7"><a aria-label="7"></a><span class="fu">ggplot</span>(d) <span class="sc">+</span> </span>
-<span id="cb20-8"><a aria-label="8"></a>  <span class="fu">aes</span>(x) <span class="sc">+</span> </span>
-<span id="cb20-9"><a aria-label="9"></a>  <span class="fu">stat_ecdf</span>()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb20"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb20-1"><a></a><span class="fu">set.seed</span>(<span class="dv">123</span>)</span>
+<span id="cb20-2"><a></a></span>
+<span id="cb20-3"><a></a>d <span class="ot">&lt;-</span> <span class="fu">data.frame</span>(</span>
+<span id="cb20-4"><a></a>  <span class="at">x =</span> <span class="fu">rnorm</span>(<span class="dv">50</span>, <span class="dv">100</span>)</span>
+<span id="cb20-5"><a></a>  )</span>
+<span id="cb20-6"><a></a></span>
+<span id="cb20-7"><a></a><span class="fu">ggplot</span>(d) <span class="sc">+</span> </span>
+<span id="cb20-8"><a></a>  <span class="fu">aes</span>(x) <span class="sc">+</span> </span>
+<span id="cb20-9"><a></a>  <span class="fu">stat_ecdf</span>()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div><div class="column">
 <div class="cell-output-display">
 <div class="quarto-figure quarto-figure-center">
@@ -642,27 +630,27 @@ $ effect.on.health &lt;fct&gt; No.effect on health, No.effect on health, No.effe
 <p>Q-Q plots compare the distributions of two data sets by plotting their quantiles against each other.</p>
 <div class="cell custom4060 columns column-output-location" data-layout-align="center">
 <div class="column">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb21"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb21-1"><a aria-label="1"></a>vital <span class="ot">&lt;-</span> <span class="fu">read.table</span>(</span>
-<span id="cb21-2"><a aria-label="2"></a>  <span class="st">"../data/vital.txt"</span>, </span>
-<span id="cb21-3"><a aria-label="3"></a>  <span class="at">header=</span><span class="cn">TRUE</span>, <span class="at">sep=</span><span class="st">","</span>)</span>
-<span id="cb21-4"><a aria-label="4"></a></span>
-<span id="cb21-5"><a aria-label="5"></a>quants <span class="ot">&lt;-</span> <span class="fu">seq</span>(<span class="dv">0</span>, <span class="dv">1</span>, <span class="fl">0.05</span>)</span>
-<span id="cb21-6"><a aria-label="6"></a></span>
-<span id="cb21-7"><a aria-label="7"></a>vital <span class="sc">|&gt;</span> </span>
-<span id="cb21-8"><a aria-label="8"></a>    dplyr<span class="sc">::</span><span class="fu">reframe</span>(</span>
-<span id="cb21-9"><a aria-label="9"></a>    <span class="at">quantile =</span> quants,</span>
-<span id="cb21-10"><a aria-label="10"></a>    <span class="at">Female =</span> <span class="fu">quantile</span>(Life_female, quants),</span>
-<span id="cb21-11"><a aria-label="11"></a>    <span class="at">Male =</span> <span class="fu">quantile</span>(Life_male, quants)</span>
-<span id="cb21-12"><a aria-label="12"></a>  ) <span class="sc">|&gt;</span> </span>
-<span id="cb21-13"><a aria-label="13"></a>  <span class="fu">ggplot</span>() <span class="sc">+</span></span>
-<span id="cb21-14"><a aria-label="14"></a>  <span class="fu">aes</span>(<span class="at">x =</span> Female, <span class="at">y =</span> Male) <span class="sc">+</span></span>
-<span id="cb21-15"><a aria-label="15"></a>  <span class="fu">geom_point</span>() <span class="sc">+</span> </span>
-<span id="cb21-16"><a aria-label="16"></a>  <span class="fu">geom_abline</span>(<span class="at">slope=</span><span class="dv">1</span>, <span class="at">intercept=</span><span class="dv">0</span>) <span class="sc">+</span></span>
-<span id="cb21-17"><a aria-label="17"></a>  <span class="fu">coord_fixed</span>() <span class="sc">+</span></span>
-<span id="cb21-18"><a aria-label="18"></a>  <span class="fu">ggtitle</span>(</span>
-<span id="cb21-19"><a aria-label="19"></a>    <span class="st">"Quantiles of life expectancy"</span>,</span>
-<span id="cb21-20"><a aria-label="20"></a>    <span class="at">subtitle =</span> <span class="st">"are lower for males vs females"</span></span>
-<span id="cb21-21"><a aria-label="21"></a>    )</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb21"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb21-1"><a></a>vital <span class="ot">&lt;-</span> <span class="fu">read.table</span>(</span>
+<span id="cb21-2"><a></a>  <span class="st">"../data/vital.txt"</span>, </span>
+<span id="cb21-3"><a></a>  <span class="at">header=</span><span class="cn">TRUE</span>, <span class="at">sep=</span><span class="st">","</span>)</span>
+<span id="cb21-4"><a></a></span>
+<span id="cb21-5"><a></a>quants <span class="ot">&lt;-</span> <span class="fu">seq</span>(<span class="dv">0</span>, <span class="dv">1</span>, <span class="fl">0.05</span>)</span>
+<span id="cb21-6"><a></a></span>
+<span id="cb21-7"><a></a>vital <span class="sc">|&gt;</span> </span>
+<span id="cb21-8"><a></a>    dplyr<span class="sc">::</span><span class="fu">reframe</span>(</span>
+<span id="cb21-9"><a></a>    <span class="at">quantile =</span> quants,</span>
+<span id="cb21-10"><a></a>    <span class="at">Female =</span> <span class="fu">quantile</span>(Life_female, quants),</span>
+<span id="cb21-11"><a></a>    <span class="at">Male =</span> <span class="fu">quantile</span>(Life_male, quants)</span>
+<span id="cb21-12"><a></a>  ) <span class="sc">|&gt;</span> </span>
+<span id="cb21-13"><a></a>  <span class="fu">ggplot</span>() <span class="sc">+</span></span>
+<span id="cb21-14"><a></a>  <span class="fu">aes</span>(<span class="at">x =</span> Female, <span class="at">y =</span> Male) <span class="sc">+</span></span>
+<span id="cb21-15"><a></a>  <span class="fu">geom_point</span>() <span class="sc">+</span> </span>
+<span id="cb21-16"><a></a>  <span class="fu">geom_abline</span>(<span class="at">slope=</span><span class="dv">1</span>, <span class="at">intercept=</span><span class="dv">0</span>) <span class="sc">+</span></span>
+<span id="cb21-17"><a></a>  <span class="fu">coord_fixed</span>() <span class="sc">+</span></span>
+<span id="cb21-18"><a></a>  <span class="fu">ggtitle</span>(</span>
+<span id="cb21-19"><a></a>    <span class="st">"Quantiles of life expectancy"</span>,</span>
+<span id="cb21-20"><a></a>    <span class="at">subtitle =</span> <span class="st">"are lower for males vs females"</span></span>
+<span id="cb21-21"><a></a>    )</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div><div class="column">
 <div class="cell-output-display">
 <div class="quarto-figure quarto-figure-center">
@@ -689,11 +677,11 @@ $ effect.on.health &lt;fct&gt; No.effect on health, No.effect on health, No.effe
 <p>A scatter plot shows the relationship between two quantitative variables. It can highlight linear or non-linear relationships, gaps/subgroups, outliers, etc. A <code>lowess</code> smoother or 2D density can help show the relationship.</p>
 <div class="cell custom4060 columns column-output-location" data-layout-align="center">
 <div class="column">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb22"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb22-1"><a aria-label="1"></a>p1 <span class="ot">&lt;-</span> <span class="fu">ggplot</span>(horsehearts) <span class="sc">+</span></span>
-<span id="cb22-2"><a aria-label="2"></a>  <span class="fu">aes</span>(<span class="at">x =</span> EXTSYS, <span class="at">y =</span> WEIGHT) <span class="sc">+</span></span>
-<span id="cb22-3"><a aria-label="3"></a>  <span class="fu">geom_point</span>() <span class="sc">+</span> <span class="fu">ggtitle</span>(<span class="st">"Scatterplot"</span>)</span>
-<span id="cb22-4"><a aria-label="4"></a></span>
-<span id="cb22-5"><a aria-label="5"></a>p1 </span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb22"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb22-1"><a></a>p1 <span class="ot">&lt;-</span> <span class="fu">ggplot</span>(horsehearts) <span class="sc">+</span></span>
+<span id="cb22-2"><a></a>  <span class="fu">aes</span>(<span class="at">x =</span> EXTSYS, <span class="at">y =</span> WEIGHT) <span class="sc">+</span></span>
+<span id="cb22-3"><a></a>  <span class="fu">geom_point</span>() <span class="sc">+</span> <span class="fu">ggtitle</span>(<span class="st">"Scatterplot"</span>)</span>
+<span id="cb22-4"><a></a></span>
+<span id="cb22-5"><a></a>p1 </span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div><div class="column">
 <div class="cell-output-display">
 <div class="quarto-figure quarto-figure-center">
@@ -709,13 +697,13 @@ $ effect.on.health &lt;fct&gt; No.effect on health, No.effect on health, No.effe
 <p>A scatter plot shows the relationship between two quantitative variables. It can highlight linear or non-linear relationships, gaps/subgroups, outliers, etc. A <code>lowess</code> smoother or 2D density can help show the relationship.</p>
 <div class="cell custom4060 columns column-output-location" data-layout-align="center">
 <div class="column">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb23"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb23-1"><a aria-label="1"></a>p1 <span class="ot">&lt;-</span> <span class="fu">ggplot</span>(horsehearts) <span class="sc">+</span></span>
-<span id="cb23-2"><a aria-label="2"></a>  <span class="fu">aes</span>(<span class="at">x =</span> EXTSYS, <span class="at">y =</span> WEIGHT) <span class="sc">+</span></span>
-<span id="cb23-3"><a aria-label="3"></a>  <span class="fu">geom_point</span>() <span class="sc">+</span> <span class="fu">ggtitle</span>(<span class="st">"Scatterplot"</span>)</span>
-<span id="cb23-4"><a aria-label="4"></a></span>
-<span id="cb23-5"><a aria-label="5"></a>p1 <span class="sc">+</span> </span>
-<span id="cb23-6"><a aria-label="6"></a>  <span class="fu">geom_smooth</span>(<span class="at">span =</span> <span class="fl">0.8</span>, <span class="at">se =</span> <span class="cn">FALSE</span>) <span class="sc">+</span> </span>
-<span id="cb23-7"><a aria-label="7"></a>  <span class="fu">ggtitle</span>(<span class="st">"Scatterplot with lowess smoother"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb23"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb23-1"><a></a>p1 <span class="ot">&lt;-</span> <span class="fu">ggplot</span>(horsehearts) <span class="sc">+</span></span>
+<span id="cb23-2"><a></a>  <span class="fu">aes</span>(<span class="at">x =</span> EXTSYS, <span class="at">y =</span> WEIGHT) <span class="sc">+</span></span>
+<span id="cb23-3"><a></a>  <span class="fu">geom_point</span>() <span class="sc">+</span> <span class="fu">ggtitle</span>(<span class="st">"Scatterplot"</span>)</span>
+<span id="cb23-4"><a></a></span>
+<span id="cb23-5"><a></a>p1 <span class="sc">+</span> </span>
+<span id="cb23-6"><a></a>  <span class="fu">geom_smooth</span>(<span class="at">span =</span> <span class="fl">0.8</span>, <span class="at">se =</span> <span class="cn">FALSE</span>) <span class="sc">+</span> </span>
+<span id="cb23-7"><a></a>  <span class="fu">ggtitle</span>(<span class="st">"Scatterplot with lowess smoother"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div><div class="column">
 <div class="cell-output-display">
 <div class="quarto-figure quarto-figure-center">
@@ -731,13 +719,13 @@ $ effect.on.health &lt;fct&gt; No.effect on health, No.effect on health, No.effe
 <p>A scatter plot shows the relationship between two quantitative variables. It can highlight linear or non-linear relationships, gaps/subgroups, outliers, etc. A <code>lowess</code> smoother or 2D density can help show the relationship.</p>
 <div class="cell custom4060 columns column-output-location" data-layout-align="center">
 <div class="column">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb24"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb24-1"><a aria-label="1"></a>p1 <span class="ot">&lt;-</span> <span class="fu">ggplot</span>(horsehearts) <span class="sc">+</span></span>
-<span id="cb24-2"><a aria-label="2"></a>  <span class="fu">aes</span>(<span class="at">x =</span> EXTSYS, <span class="at">y =</span> WEIGHT) <span class="sc">+</span></span>
-<span id="cb24-3"><a aria-label="3"></a>  <span class="fu">geom_point</span>() <span class="sc">+</span> <span class="fu">ggtitle</span>(<span class="st">"Scatterplot"</span>)</span>
-<span id="cb24-4"><a aria-label="4"></a></span>
-<span id="cb24-5"><a aria-label="5"></a>p1 <span class="sc">+</span> </span>
-<span id="cb24-6"><a aria-label="6"></a>  <span class="fu">geom_density_2d</span>() <span class="sc">+</span></span>
-<span id="cb24-7"><a aria-label="7"></a>  <span class="fu">ggtitle</span>(<span class="st">"Scatterplot with 2D density"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb24"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb24-1"><a></a>p1 <span class="ot">&lt;-</span> <span class="fu">ggplot</span>(horsehearts) <span class="sc">+</span></span>
+<span id="cb24-2"><a></a>  <span class="fu">aes</span>(<span class="at">x =</span> EXTSYS, <span class="at">y =</span> WEIGHT) <span class="sc">+</span></span>
+<span id="cb24-3"><a></a>  <span class="fu">geom_point</span>() <span class="sc">+</span> <span class="fu">ggtitle</span>(<span class="st">"Scatterplot"</span>)</span>
+<span id="cb24-4"><a></a></span>
+<span id="cb24-5"><a></a>p1 <span class="sc">+</span> </span>
+<span id="cb24-6"><a></a>  <span class="fu">geom_density_2d</span>() <span class="sc">+</span></span>
+<span id="cb24-7"><a></a>  <span class="fu">ggtitle</span>(<span class="st">"Scatterplot with 2D density"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div><div class="column">
 <div class="cell-output-display">
 <div class="quarto-figure quarto-figure-center">
@@ -753,12 +741,12 @@ $ effect.on.health &lt;fct&gt; No.effect on health, No.effect on health, No.effe
 <p>Shows both bivariate relationships and univariate (marginal) distributions</p>
 <div class="cell custom4060 columns column-output-location" data-layout-align="center">
 <div class="column">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb25"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb25-1"><a aria-label="1"></a>p1 <span class="ot">&lt;-</span> <span class="fu">ggplot</span>(rangitikei) <span class="sc">+</span></span>
-<span id="cb25-2"><a aria-label="2"></a>  <span class="fu">aes</span>(<span class="at">x =</span> people, <span class="at">y =</span> vehicle) <span class="sc">+</span> </span>
-<span id="cb25-3"><a aria-label="3"></a>  <span class="fu">geom_point</span>() <span class="sc">+</span> <span class="fu">theme_bw</span>()</span>
-<span id="cb25-4"><a aria-label="4"></a></span>
-<span id="cb25-5"><a aria-label="5"></a><span class="fu">library</span>(ggExtra)</span>
-<span id="cb25-6"><a aria-label="6"></a><span class="fu">ggMarginal</span>(p1, <span class="at">type=</span><span class="st">"boxplot"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb25"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb25-1"><a></a>p1 <span class="ot">&lt;-</span> <span class="fu">ggplot</span>(rangitikei) <span class="sc">+</span></span>
+<span id="cb25-2"><a></a>  <span class="fu">aes</span>(<span class="at">x =</span> people, <span class="at">y =</span> vehicle) <span class="sc">+</span> </span>
+<span id="cb25-3"><a></a>  <span class="fu">geom_point</span>() <span class="sc">+</span> <span class="fu">theme_bw</span>()</span>
+<span id="cb25-4"><a></a></span>
+<span id="cb25-5"><a></a><span class="fu">library</span>(ggExtra)</span>
+<span id="cb25-6"><a></a><span class="fu">ggMarginal</span>(p1, <span class="at">type=</span><span class="st">"boxplot"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div><div class="column">
 <div class="cell-output-display">
 <div class="quarto-figure quarto-figure-center">
@@ -773,8 +761,8 @@ $ effect.on.health &lt;fct&gt; No.effect on health, No.effect on health, No.effe
 <h2>Pairs plot / scatterplot matrix</h2>
 <div class="cell custom4060 columns column-output-location" data-layout-align="center">
 <div class="column">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb26"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb26-1"><a aria-label="1"></a><span class="fu">library</span>(GGally)</span>
-<span id="cb26-2"><a aria-label="2"></a><span class="fu">ggpairs</span>(pinetree[,<span class="sc">-</span><span class="dv">1</span>])</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb26"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb26-1"><a></a><span class="fu">library</span>(GGally)</span>
+<span id="cb26-2"><a></a><span class="fu">ggpairs</span>(pinetree[,<span class="sc">-</span><span class="dv">1</span>])</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div><div class="column">
 <div class="cell-output-display">
 <div class="quarto-figure quarto-figure-center">
@@ -789,9 +777,9 @@ $ effect.on.health &lt;fct&gt; No.effect on health, No.effect on health, No.effe
 <h2>Pairs plot with a grouping variable</h2>
 <div class="cell custom4060 columns column-output-location" data-layout-align="center">
 <div class="column">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb27"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb27-1"><a aria-label="1"></a><span class="fu">library</span>(GGally)</span>
-<span id="cb27-2"><a aria-label="2"></a><span class="fu">ggpairs</span>(pinetree[,<span class="sc">-</span><span class="dv">1</span>], </span>
-<span id="cb27-3"><a aria-label="3"></a>        <span class="fu">aes</span>(<span class="at">colour =</span> pinetree<span class="sc">$</span>Area))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb27"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb27-1"><a></a><span class="fu">library</span>(GGally)</span>
+<span id="cb27-2"><a></a><span class="fu">ggpairs</span>(pinetree[,<span class="sc">-</span><span class="dv">1</span>], </span>
+<span id="cb27-3"><a></a>        <span class="fu">aes</span>(<span class="at">colour =</span> pinetree<span class="sc">$</span>Area))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div><div class="column">
 <div class="cell-output-display">
 <div class="quarto-figure quarto-figure-center">
@@ -815,8 +803,8 @@ $ effect.on.health &lt;fct&gt; No.effect on health, No.effect on health, No.effe
 </ul>
 <div class="cell custom4060 columns column-output-location" data-layout-align="center">
 <div class="column">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb28"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb28-1"><a aria-label="1"></a><span class="fu">library</span>(psych)</span>
-<span id="cb28-2"><a aria-label="2"></a><span class="fu">corr.test</span>(pinetree[,<span class="sc">-</span><span class="dv">1</span>])</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb28"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb28-1"><a></a><span class="fu">library</span>(psych)</span>
+<span id="cb28-2"><a></a><span class="fu">corr.test</span>(pinetree[,<span class="sc">-</span><span class="dv">1</span>])</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div><div class="column">
 <div class="cell-output cell-output-stdout">
 <pre><code>Call:corr.test(x = pinetree[, -1])
@@ -843,12 +831,12 @@ First    0     0      0     0
 <h2>Correlation Plots</h2>
 <div class="cell custom4060 columns column-output-location" data-layout-align="center">
 <div class="column">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb30"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb30-1"><a aria-label="1"></a><span class="fu">library</span>(corrplot)</span>
-<span id="cb30-2"><a aria-label="2"></a><span class="fu">corrplot</span>(</span>
-<span id="cb30-3"><a aria-label="3"></a>  <span class="fu">cor</span>(pinetree[,<span class="sc">-</span><span class="dv">1</span>]),  </span>
-<span id="cb30-4"><a aria-label="4"></a>  <span class="at">type =</span> <span class="st">"upper"</span>, </span>
-<span id="cb30-5"><a aria-label="5"></a>  <span class="at">method=</span><span class="st">"number"</span></span>
-<span id="cb30-6"><a aria-label="6"></a>  )</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb30"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb30-1"><a></a><span class="fu">library</span>(corrplot)</span>
+<span id="cb30-2"><a></a><span class="fu">corrplot</span>(</span>
+<span id="cb30-3"><a></a>  <span class="fu">cor</span>(pinetree[,<span class="sc">-</span><span class="dv">1</span>]),  </span>
+<span id="cb30-4"><a></a>  <span class="at">type =</span> <span class="st">"upper"</span>, </span>
+<span id="cb30-5"><a></a>  <span class="at">method=</span><span class="st">"number"</span></span>
+<span id="cb30-6"><a></a>  )</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div><div class="column">
 <div class="cell-output-display">
 <div class="quarto-figure quarto-figure-center">
@@ -863,10 +851,10 @@ First    0     0      0     0
 <h2>Network plots</h2>
 <div class="cell custom4060 columns column-output-location" data-layout-align="center">
 <div class="column">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb31"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb31-1"><a aria-label="1"></a><span class="fu">library</span>(corrr)</span>
-<span id="cb31-2"><a aria-label="2"></a>pinetree[,<span class="sc">-</span><span class="dv">1</span>] <span class="sc">|&gt;</span> </span>
-<span id="cb31-3"><a aria-label="3"></a>  <span class="fu">correlate</span>() <span class="sc">|&gt;</span> </span>
-<span id="cb31-4"><a aria-label="4"></a>  <span class="fu">network_plot</span>(<span class="at">min_cor=</span><span class="fl">0.2</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb31"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb31-1"><a></a><span class="fu">library</span>(corrr)</span>
+<span id="cb31-2"><a></a>pinetree[,<span class="sc">-</span><span class="dv">1</span>] <span class="sc">|&gt;</span> </span>
+<span id="cb31-3"><a></a>  <span class="fu">correlate</span>() <span class="sc">|&gt;</span> </span>
+<span id="cb31-4"><a></a>  <span class="fu">network_plot</span>(<span class="at">min_cor=</span><span class="fl">0.2</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div><div class="column">
 <div class="cell-output-display">
 <div class="quarto-figure quarto-figure-center">
@@ -882,14 +870,14 @@ First    0     0      0     0
 <p>A bubble plot, shows the third (fourth) variable as point size (colour).</p>
 <div class="cell custom3070 columns column-output-location" data-layout-align="center">
 <div class="column">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb32"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb32-1"><a aria-label="1"></a>p1 <span class="ot">&lt;-</span> <span class="fu">ggplot</span>(pinetree) <span class="sc">+</span></span>
-<span id="cb32-2"><a aria-label="2"></a>  <span class="fu">aes</span>(<span class="at">x =</span> First, </span>
-<span id="cb32-3"><a aria-label="3"></a>      <span class="at">y =</span> Second,</span>
-<span id="cb32-4"><a aria-label="4"></a>      <span class="at">size =</span> Third) <span class="sc">+</span> </span>
-<span id="cb32-5"><a aria-label="5"></a>  <span class="fu">geom_point</span>() <span class="sc">+</span></span>
-<span id="cb32-6"><a aria-label="6"></a>  <span class="fu">ggtitle</span>(<span class="st">"Bubble plot"</span>)</span>
-<span id="cb32-7"><a aria-label="7"></a></span>
-<span id="cb32-8"><a aria-label="8"></a>p1</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb32"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb32-1"><a></a>p1 <span class="ot">&lt;-</span> <span class="fu">ggplot</span>(pinetree) <span class="sc">+</span></span>
+<span id="cb32-2"><a></a>  <span class="fu">aes</span>(<span class="at">x =</span> First, </span>
+<span id="cb32-3"><a></a>      <span class="at">y =</span> Second,</span>
+<span id="cb32-4"><a></a>      <span class="at">size =</span> Third) <span class="sc">+</span> </span>
+<span id="cb32-5"><a></a>  <span class="fu">geom_point</span>() <span class="sc">+</span></span>
+<span id="cb32-6"><a></a>  <span class="fu">ggtitle</span>(<span class="st">"Bubble plot"</span>)</span>
+<span id="cb32-7"><a></a></span>
+<span id="cb32-8"><a></a>p1</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div><div class="column">
 <div class="cell-output-display">
 <div class="quarto-figure quarto-figure-center">
@@ -905,14 +893,14 @@ First    0     0      0     0
 <p>A bubble plot, shows the third (fourth) variable as point size (colour).</p>
 <div class="cell custom3070 columns column-output-location" data-layout-align="center">
 <div class="column">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb33"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb33-1"><a aria-label="1"></a>p1 <span class="ot">&lt;-</span> <span class="fu">ggplot</span>(pinetree) <span class="sc">+</span></span>
-<span id="cb33-2"><a aria-label="2"></a>  <span class="fu">aes</span>(<span class="at">x =</span> First, </span>
-<span id="cb33-3"><a aria-label="3"></a>      <span class="at">y =</span> Second,</span>
-<span id="cb33-4"><a aria-label="4"></a>      <span class="at">size =</span> Third) <span class="sc">+</span> </span>
-<span id="cb33-5"><a aria-label="5"></a>  <span class="fu">geom_point</span>() <span class="sc">+</span></span>
-<span id="cb33-6"><a aria-label="6"></a>  <span class="fu">ggtitle</span>(<span class="st">"Bubble plot"</span>)</span>
-<span id="cb33-7"><a aria-label="7"></a></span>
-<span id="cb33-8"><a aria-label="8"></a>p1 <span class="sc">+</span> <span class="fu">aes</span>(<span class="at">colour =</span> Area)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb33"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb33-1"><a></a>p1 <span class="ot">&lt;-</span> <span class="fu">ggplot</span>(pinetree) <span class="sc">+</span></span>
+<span id="cb33-2"><a></a>  <span class="fu">aes</span>(<span class="at">x =</span> First, </span>
+<span id="cb33-3"><a></a>      <span class="at">y =</span> Second,</span>
+<span id="cb33-4"><a></a>      <span class="at">size =</span> Third) <span class="sc">+</span> </span>
+<span id="cb33-5"><a></a>  <span class="fu">geom_point</span>() <span class="sc">+</span></span>
+<span id="cb33-6"><a></a>  <span class="fu">ggtitle</span>(<span class="st">"Bubble plot"</span>)</span>
+<span id="cb33-7"><a></a></span>
+<span id="cb33-8"><a></a>p1 <span class="sc">+</span> <span class="fu">aes</span>(<span class="at">colour =</span> Area)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div><div class="column">
 <div class="cell-output-display">
 <div class="quarto-figure quarto-figure-center">
@@ -928,19 +916,19 @@ First    0     0      0     0
 <p>Package <code>plotly</code></p>
 <div class="cell custom3070 columns column-output-location" data-layout-align="center">
 <div class="column">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb34"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb34-1"><a aria-label="1"></a><span class="fu">library</span>(plotly)</span>
-<span id="cb34-2"><a aria-label="2"></a></span>
-<span id="cb34-3"><a aria-label="3"></a><span class="fu">plot_ly</span>(</span>
-<span id="cb34-4"><a aria-label="4"></a>  pinetree, </span>
-<span id="cb34-5"><a aria-label="5"></a>  <span class="at">x =</span> <span class="sc">~</span>First, </span>
-<span id="cb34-6"><a aria-label="6"></a>  <span class="at">y =</span> <span class="sc">~</span>Second, </span>
-<span id="cb34-7"><a aria-label="7"></a>  <span class="at">z =</span> <span class="sc">~</span>Top</span>
-<span id="cb34-8"><a aria-label="8"></a>  ) <span class="sc">|&gt;</span> </span>
-<span id="cb34-9"><a aria-label="9"></a>  <span class="fu">add_markers</span>()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb34"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb34-1"><a></a><span class="fu">library</span>(plotly)</span>
+<span id="cb34-2"><a></a></span>
+<span id="cb34-3"><a></a><span class="fu">plot_ly</span>(</span>
+<span id="cb34-4"><a></a>  pinetree, </span>
+<span id="cb34-5"><a></a>  <span class="at">x =</span> <span class="sc">~</span>First, </span>
+<span id="cb34-6"><a></a>  <span class="at">y =</span> <span class="sc">~</span>Second, </span>
+<span id="cb34-7"><a></a>  <span class="at">z =</span> <span class="sc">~</span>Top</span>
+<span id="cb34-8"><a></a>  ) <span class="sc">|&gt;</span> </span>
+<span id="cb34-9"><a></a>  <span class="fu">add_markers</span>()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div><div class="column">
 <div class="cell-output-display">
 <div class="plotly html-widget html-fill-item" id="htmlwidget-9fed18d622a76f1d8b9e" style="width:576px;height:480px;"></div>
-<script type="application/json" data-for="htmlwidget-9fed18d622a76f1d8b9e">{"x":{"visdat":{"885063b5219e":["function () ","plotlyVisDat"]},"cur_data":"885063b5219e","attrs":{"885063b5219e":{"x":{},"y":{},"z":{},"alpha_stroke":1,"sizes":[10,100],"spans":[1,20],"type":"scatter3d","mode":"markers","inherit":true}},"layout":{"margin":{"b":40,"l":60,"t":25,"r":10},"scene":{"xaxis":{"title":"First"},"yaxis":{"title":"Second"},"zaxis":{"title":"Top"}},"hovermode":"closest","showlegend":false},"source":"A","config":{"modeBarButtonsToAdd":["hoverclosest","hovercompare"],"showSendToCloud":false},"data":[{"x":[23.899999999999999,25.699999999999999,27.199999999999999,30,31.699999999999999,31.699999999999999,32.600000000000001,32.799999999999997,33.100000000000001,33.399999999999999,34.5,34.600000000000001,35.799999999999997,36.299999999999997,37.600000000000001,38,41.200000000000003,43.5,44.899999999999999,47.600000000000001,17.600000000000001,23.300000000000001,24.699999999999999,25.199999999999999,26.5,26.800000000000001,27.100000000000001,28,28.899999999999999,29.399999999999999,30.800000000000001,31.600000000000001,33.200000000000003,34.700000000000003,36.100000000000001,37.5,38.799999999999997,41.5,43.200000000000003,46.700000000000003,17.899999999999999,18.800000000000001,20.899999999999999,21.600000000000001,22.699999999999999,23.5,24.100000000000001,25.300000000000001,26.199999999999999,26.899999999999999,27.399999999999999,27.800000000000001,28.5,29.100000000000001,29.899999999999999,30.800000000000001,31.600000000000001,33.700000000000003,35.600000000000001,36.200000000000003],"y":[16.300000000000001,22.800000000000001,24.5,25.199999999999999,26.399999999999999,27.300000000000001,27.300000000000001,27.899999999999999,28.100000000000001,28.699999999999999,29,29.5,30.5,31.399999999999999,32.799999999999997,33.200000000000003,34.700000000000003,35.600000000000001,37.200000000000003,38,16.800000000000001,17.899999999999999,18.699999999999999,20.399999999999999,22.699999999999999,24.100000000000001,25.5,26.699999999999999,27.800000000000001,28.899999999999999,30.100000000000001,31.199999999999999,31.699999999999999,32.5,32.799999999999997,33.899999999999999,34.700000000000003,35.899999999999999,37.5,40.899999999999999,15.1,17.300000000000001,18.399999999999999,19.800000000000001,20.5,21.199999999999999,21.899999999999999,22.399999999999999,22.800000000000001,23.300000000000001,23.699999999999999,24.100000000000001,24.600000000000001,24.600000000000001,25.199999999999999,26.699999999999999,27.800000000000001,29.199999999999999,30.5,31.100000000000001],"z":[11.1,12.5,13.699999999999999,14.199999999999999,15,16.100000000000001,16.800000000000001,17.5,17.5,18.899999999999999,20.300000000000001,21.699999999999999,22.199999999999999,23.600000000000001,24.100000000000001,24.800000000000001,25.699999999999999,26.899999999999999,27.600000000000001,30.300000000000001,10.1,10.9,11.300000000000001,12.699999999999999,13.300000000000001,14.1,15,15.300000000000001,16.100000000000001,16.699999999999999,17.5,17.5,18.199999999999999,20.5,22.100000000000001,22.899999999999999,23.699999999999999,25.600000000000001,27.899999999999999,30,10.5,10.9,11.1,11.199999999999999,11.4,11.4,11.800000000000001,12.1,12.199999999999999,12.699999999999999,13.199999999999999,13.6,14.5,14.9,15.800000000000001,16.899999999999999,17.5,18.100000000000001,19.699999999999999,22.5],"type":"scatter3d","mode":"markers","marker":{"color":"rgba(31,119,180,1)","line":{"color":"rgba(31,119,180,1)"}},"error_y":{"color":"rgba(31,119,180,1)"},"error_x":{"color":"rgba(31,119,180,1)"},"line":{"color":"rgba(31,119,180,1)"},"frame":null}],"highlight":{"on":"plotly_click","persistent":false,"dynamic":false,"selectize":false,"opacityDim":0.20000000000000001,"selected":{"opacity":1},"debounce":0},"shinyEvents":["plotly_hover","plotly_click","plotly_selected","plotly_relayout","plotly_brushed","plotly_brushing","plotly_clickannotation","plotly_doubleclick","plotly_deselect","plotly_afterplot","plotly_sunburstclick"],"base_url":"https://plot.ly"},"evals":[],"jsHooks":[]}</script>
+<script type="application/json" data-for="htmlwidget-9fed18d622a76f1d8b9e">{"x":{"visdat":{"fd593352d267":["function () ","plotlyVisDat"]},"cur_data":"fd593352d267","attrs":{"fd593352d267":{"x":{},"y":{},"z":{},"alpha_stroke":1,"sizes":[10,100],"spans":[1,20],"type":"scatter3d","mode":"markers","inherit":true}},"layout":{"margin":{"b":40,"l":60,"t":25,"r":10},"scene":{"xaxis":{"title":"First"},"yaxis":{"title":"Second"},"zaxis":{"title":"Top"}},"hovermode":"closest","showlegend":false},"source":"A","config":{"modeBarButtonsToAdd":["hoverclosest","hovercompare"],"showSendToCloud":false},"data":[{"x":[23.899999999999999,25.699999999999999,27.199999999999999,30,31.699999999999999,31.699999999999999,32.600000000000001,32.799999999999997,33.100000000000001,33.399999999999999,34.5,34.600000000000001,35.799999999999997,36.299999999999997,37.600000000000001,38,41.200000000000003,43.5,44.899999999999999,47.600000000000001,17.600000000000001,23.300000000000001,24.699999999999999,25.199999999999999,26.5,26.800000000000001,27.100000000000001,28,28.899999999999999,29.399999999999999,30.800000000000001,31.600000000000001,33.200000000000003,34.700000000000003,36.100000000000001,37.5,38.799999999999997,41.5,43.200000000000003,46.700000000000003,17.899999999999999,18.800000000000001,20.899999999999999,21.600000000000001,22.699999999999999,23.5,24.100000000000001,25.300000000000001,26.199999999999999,26.899999999999999,27.399999999999999,27.800000000000001,28.5,29.100000000000001,29.899999999999999,30.800000000000001,31.600000000000001,33.700000000000003,35.600000000000001,36.200000000000003],"y":[16.300000000000001,22.800000000000001,24.5,25.199999999999999,26.399999999999999,27.300000000000001,27.300000000000001,27.899999999999999,28.100000000000001,28.699999999999999,29,29.5,30.5,31.399999999999999,32.799999999999997,33.200000000000003,34.700000000000003,35.600000000000001,37.200000000000003,38,16.800000000000001,17.899999999999999,18.699999999999999,20.399999999999999,22.699999999999999,24.100000000000001,25.5,26.699999999999999,27.800000000000001,28.899999999999999,30.100000000000001,31.199999999999999,31.699999999999999,32.5,32.799999999999997,33.899999999999999,34.700000000000003,35.899999999999999,37.5,40.899999999999999,15.1,17.300000000000001,18.399999999999999,19.800000000000001,20.5,21.199999999999999,21.899999999999999,22.399999999999999,22.800000000000001,23.300000000000001,23.699999999999999,24.100000000000001,24.600000000000001,24.600000000000001,25.199999999999999,26.699999999999999,27.800000000000001,29.199999999999999,30.5,31.100000000000001],"z":[11.1,12.5,13.699999999999999,14.199999999999999,15,16.100000000000001,16.800000000000001,17.5,17.5,18.899999999999999,20.300000000000001,21.699999999999999,22.199999999999999,23.600000000000001,24.100000000000001,24.800000000000001,25.699999999999999,26.899999999999999,27.600000000000001,30.300000000000001,10.1,10.9,11.300000000000001,12.699999999999999,13.300000000000001,14.1,15,15.300000000000001,16.100000000000001,16.699999999999999,17.5,17.5,18.199999999999999,20.5,22.100000000000001,22.899999999999999,23.699999999999999,25.600000000000001,27.899999999999999,30,10.5,10.9,11.1,11.199999999999999,11.4,11.4,11.800000000000001,12.1,12.199999999999999,12.699999999999999,13.199999999999999,13.6,14.5,14.9,15.800000000000001,16.899999999999999,17.5,18.100000000000001,19.699999999999999,22.5],"type":"scatter3d","mode":"markers","marker":{"color":"rgba(31,119,180,1)","line":{"color":"rgba(31,119,180,1)"}},"error_y":{"color":"rgba(31,119,180,1)"},"error_x":{"color":"rgba(31,119,180,1)"},"line":{"color":"rgba(31,119,180,1)"},"frame":null}],"highlight":{"on":"plotly_click","persistent":false,"dynamic":false,"selectize":false,"opacityDim":0.20000000000000001,"selected":{"opacity":1},"debounce":0},"shinyEvents":["plotly_hover","plotly_click","plotly_selected","plotly_relayout","plotly_brushed","plotly_brushing","plotly_clickannotation","plotly_doubleclick","plotly_deselect","plotly_afterplot","plotly_sunburstclick"],"base_url":"https://plot.ly"},"evals":[],"jsHooks":[]}</script>
 </div>
 </div></div>
 </section>
@@ -952,15 +940,15 @@ First    0     0      0     0
 </ul>
 <div class="cell custom3070 columns column-output-location" data-layout-align="center">
 <div class="column">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb35"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb35-1"><a aria-label="1"></a><span class="fu">library</span>(plotly)</span>
-<span id="cb35-2"><a aria-label="2"></a><span class="fu">plot_ly</span>(<span class="at">type =</span> <span class="st">'contour'</span>, </span>
-<span id="cb35-3"><a aria-label="3"></a>        <span class="at">x=</span>pinetree<span class="sc">$</span>First, </span>
-<span id="cb35-4"><a aria-label="4"></a>        <span class="at">y=</span>pinetree<span class="sc">$</span>Second, </span>
-<span id="cb35-5"><a aria-label="5"></a>        <span class="at">z=</span>pinetree<span class="sc">$</span>Top)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb35"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb35-1"><a></a><span class="fu">library</span>(plotly)</span>
+<span id="cb35-2"><a></a><span class="fu">plot_ly</span>(<span class="at">type =</span> <span class="st">'contour'</span>, </span>
+<span id="cb35-3"><a></a>        <span class="at">x=</span>pinetree<span class="sc">$</span>First, </span>
+<span id="cb35-4"><a></a>        <span class="at">y=</span>pinetree<span class="sc">$</span>Second, </span>
+<span id="cb35-5"><a></a>        <span class="at">z=</span>pinetree<span class="sc">$</span>Top)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div><div class="column">
 <div class="cell-output-display">
 <div class="plotly html-widget html-fill-item" id="htmlwidget-786d9d3fe28ddcdfc642" style="width:576px;height:576px;"></div>
-<script type="application/json" data-for="htmlwidget-786d9d3fe28ddcdfc642">{"x":{"visdat":{"88502913761b":["function () ","plotlyVisDat"]},"cur_data":"88502913761b","attrs":{"88502913761b":{"x":[23.899999999999999,25.699999999999999,27.199999999999999,30,31.699999999999999,31.699999999999999,32.600000000000001,32.799999999999997,33.100000000000001,33.399999999999999,34.5,34.600000000000001,35.799999999999997,36.299999999999997,37.600000000000001,38,41.200000000000003,43.5,44.899999999999999,47.600000000000001,17.600000000000001,23.300000000000001,24.699999999999999,25.199999999999999,26.5,26.800000000000001,27.100000000000001,28,28.899999999999999,29.399999999999999,30.800000000000001,31.600000000000001,33.200000000000003,34.700000000000003,36.100000000000001,37.5,38.799999999999997,41.5,43.200000000000003,46.700000000000003,17.899999999999999,18.800000000000001,20.899999999999999,21.600000000000001,22.699999999999999,23.5,24.100000000000001,25.300000000000001,26.199999999999999,26.899999999999999,27.399999999999999,27.800000000000001,28.5,29.100000000000001,29.899999999999999,30.800000000000001,31.600000000000001,33.700000000000003,35.600000000000001,36.200000000000003],"y":[16.300000000000001,22.800000000000001,24.5,25.199999999999999,26.399999999999999,27.300000000000001,27.300000000000001,27.899999999999999,28.100000000000001,28.699999999999999,29,29.5,30.5,31.399999999999999,32.799999999999997,33.200000000000003,34.700000000000003,35.600000000000001,37.200000000000003,38,16.800000000000001,17.899999999999999,18.699999999999999,20.399999999999999,22.699999999999999,24.100000000000001,25.5,26.699999999999999,27.800000000000001,28.899999999999999,30.100000000000001,31.199999999999999,31.699999999999999,32.5,32.799999999999997,33.899999999999999,34.700000000000003,35.899999999999999,37.5,40.899999999999999,15.1,17.300000000000001,18.399999999999999,19.800000000000001,20.5,21.199999999999999,21.899999999999999,22.399999999999999,22.800000000000001,23.300000000000001,23.699999999999999,24.100000000000001,24.600000000000001,24.600000000000001,25.199999999999999,26.699999999999999,27.800000000000001,29.199999999999999,30.5,31.100000000000001],"z":[11.1,12.5,13.699999999999999,14.199999999999999,15,16.100000000000001,16.800000000000001,17.5,17.5,18.899999999999999,20.300000000000001,21.699999999999999,22.199999999999999,23.600000000000001,24.100000000000001,24.800000000000001,25.699999999999999,26.899999999999999,27.600000000000001,30.300000000000001,10.1,10.9,11.300000000000001,12.699999999999999,13.300000000000001,14.1,15,15.300000000000001,16.100000000000001,16.699999999999999,17.5,17.5,18.199999999999999,20.5,22.100000000000001,22.899999999999999,23.699999999999999,25.600000000000001,27.899999999999999,30,10.5,10.9,11.1,11.199999999999999,11.4,11.4,11.800000000000001,12.1,12.199999999999999,12.699999999999999,13.199999999999999,13.6,14.5,14.9,15.800000000000001,16.899999999999999,17.5,18.100000000000001,19.699999999999999,22.5],"alpha_stroke":1,"sizes":[10,100],"spans":[1,20],"type":"contour"}},"layout":{"margin":{"b":40,"l":60,"t":25,"r":10},"xaxis":{"domain":[0,1],"automargin":true,"title":[]},"yaxis":{"domain":[0,1],"automargin":true,"title":[]},"scene":{"zaxis":{"title":[]}},"hovermode":"closest","showlegend":false,"legend":{"yanchor":"top","y":0.5}},"source":"A","config":{"modeBarButtonsToAdd":["hoverclosest","hovercompare"],"showSendToCloud":false},"data":[{"colorbar":{"title":"","ticklen":2,"len":0.5,"lenmode":"fraction","y":1,"yanchor":"top"},"colorscale":[["0","rgba(68,1,84,1)"],["0.0416666666666667","rgba(70,19,97,1)"],["0.0833333333333333","rgba(72,32,111,1)"],["0.125","rgba(71,45,122,1)"],["0.166666666666667","rgba(68,58,128,1)"],["0.208333333333333","rgba(64,70,135,1)"],["0.25","rgba(60,82,138,1)"],["0.291666666666667","rgba(56,93,140,1)"],["0.333333333333333","rgba(49,104,142,1)"],["0.375","rgba(46,114,142,1)"],["0.416666666666667","rgba(42,123,142,1)"],["0.458333333333333","rgba(38,133,141,1)"],["0.5","rgba(37,144,140,1)"],["0.541666666666667","rgba(33,154,138,1)"],["0.583333333333333","rgba(39,164,133,1)"],["0.625","rgba(47,174,127,1)"],["0.666666666666667","rgba(53,183,121,1)"],["0.708333333333333","rgba(79,191,110,1)"],["0.75","rgba(98,199,98,1)"],["0.791666666666667","rgba(119,207,85,1)"],["0.833333333333333","rgba(147,214,70,1)"],["0.875","rgba(172,220,52,1)"],["0.916666666666667","rgba(199,225,42,1)"],["0.958333333333333","rgba(226,228,40,1)"],["1","rgba(253,231,37,1)"]],"showscale":true,"x":[23.899999999999999,25.699999999999999,27.199999999999999,30,31.699999999999999,31.699999999999999,32.600000000000001,32.799999999999997,33.100000000000001,33.399999999999999,34.5,34.600000000000001,35.799999999999997,36.299999999999997,37.600000000000001,38,41.200000000000003,43.5,44.899999999999999,47.600000000000001,17.600000000000001,23.300000000000001,24.699999999999999,25.199999999999999,26.5,26.800000000000001,27.100000000000001,28,28.899999999999999,29.399999999999999,30.800000000000001,31.600000000000001,33.200000000000003,34.700000000000003,36.100000000000001,37.5,38.799999999999997,41.5,43.200000000000003,46.700000000000003,17.899999999999999,18.800000000000001,20.899999999999999,21.600000000000001,22.699999999999999,23.5,24.100000000000001,25.300000000000001,26.199999999999999,26.899999999999999,27.399999999999999,27.800000000000001,28.5,29.100000000000001,29.899999999999999,30.800000000000001,31.600000000000001,33.700000000000003,35.600000000000001,36.200000000000003],"y":[16.300000000000001,22.800000000000001,24.5,25.199999999999999,26.399999999999999,27.300000000000001,27.300000000000001,27.899999999999999,28.100000000000001,28.699999999999999,29,29.5,30.5,31.399999999999999,32.799999999999997,33.200000000000003,34.700000000000003,35.600000000000001,37.200000000000003,38,16.800000000000001,17.899999999999999,18.699999999999999,20.399999999999999,22.699999999999999,24.100000000000001,25.5,26.699999999999999,27.800000000000001,28.899999999999999,30.100000000000001,31.199999999999999,31.699999999999999,32.5,32.799999999999997,33.899999999999999,34.700000000000003,35.899999999999999,37.5,40.899999999999999,15.1,17.300000000000001,18.399999999999999,19.800000000000001,20.5,21.199999999999999,21.899999999999999,22.399999999999999,22.800000000000001,23.300000000000001,23.699999999999999,24.100000000000001,24.600000000000001,24.600000000000001,25.199999999999999,26.699999999999999,27.800000000000001,29.199999999999999,30.5,31.100000000000001],"z":[11.1,12.5,13.699999999999999,14.199999999999999,15,16.100000000000001,16.800000000000001,17.5,17.5,18.899999999999999,20.300000000000001,21.699999999999999,22.199999999999999,23.600000000000001,24.100000000000001,24.800000000000001,25.699999999999999,26.899999999999999,27.600000000000001,30.300000000000001,10.1,10.9,11.300000000000001,12.699999999999999,13.300000000000001,14.1,15,15.300000000000001,16.100000000000001,16.699999999999999,17.5,17.5,18.199999999999999,20.5,22.100000000000001,22.899999999999999,23.699999999999999,25.600000000000001,27.899999999999999,30,10.5,10.9,11.1,11.199999999999999,11.4,11.4,11.800000000000001,12.1,12.199999999999999,12.699999999999999,13.199999999999999,13.6,14.5,14.9,15.800000000000001,16.899999999999999,17.5,18.100000000000001,19.699999999999999,22.5],"type":"contour","line":{"color":"rgba(31,119,180,1)"},"xaxis":"x","yaxis":"y","frame":null}],"highlight":{"on":"plotly_click","persistent":false,"dynamic":false,"selectize":false,"opacityDim":0.20000000000000001,"selected":{"opacity":1},"debounce":0},"shinyEvents":["plotly_hover","plotly_click","plotly_selected","plotly_relayout","plotly_brushed","plotly_brushing","plotly_clickannotation","plotly_doubleclick","plotly_deselect","plotly_afterplot","plotly_sunburstclick"],"base_url":"https://plot.ly"},"evals":[],"jsHooks":[]}</script>
+<script type="application/json" data-for="htmlwidget-786d9d3fe28ddcdfc642">{"x":{"visdat":{"fd5954fa50d3":["function () ","plotlyVisDat"]},"cur_data":"fd5954fa50d3","attrs":{"fd5954fa50d3":{"x":[23.899999999999999,25.699999999999999,27.199999999999999,30,31.699999999999999,31.699999999999999,32.600000000000001,32.799999999999997,33.100000000000001,33.399999999999999,34.5,34.600000000000001,35.799999999999997,36.299999999999997,37.600000000000001,38,41.200000000000003,43.5,44.899999999999999,47.600000000000001,17.600000000000001,23.300000000000001,24.699999999999999,25.199999999999999,26.5,26.800000000000001,27.100000000000001,28,28.899999999999999,29.399999999999999,30.800000000000001,31.600000000000001,33.200000000000003,34.700000000000003,36.100000000000001,37.5,38.799999999999997,41.5,43.200000000000003,46.700000000000003,17.899999999999999,18.800000000000001,20.899999999999999,21.600000000000001,22.699999999999999,23.5,24.100000000000001,25.300000000000001,26.199999999999999,26.899999999999999,27.399999999999999,27.800000000000001,28.5,29.100000000000001,29.899999999999999,30.800000000000001,31.600000000000001,33.700000000000003,35.600000000000001,36.200000000000003],"y":[16.300000000000001,22.800000000000001,24.5,25.199999999999999,26.399999999999999,27.300000000000001,27.300000000000001,27.899999999999999,28.100000000000001,28.699999999999999,29,29.5,30.5,31.399999999999999,32.799999999999997,33.200000000000003,34.700000000000003,35.600000000000001,37.200000000000003,38,16.800000000000001,17.899999999999999,18.699999999999999,20.399999999999999,22.699999999999999,24.100000000000001,25.5,26.699999999999999,27.800000000000001,28.899999999999999,30.100000000000001,31.199999999999999,31.699999999999999,32.5,32.799999999999997,33.899999999999999,34.700000000000003,35.899999999999999,37.5,40.899999999999999,15.1,17.300000000000001,18.399999999999999,19.800000000000001,20.5,21.199999999999999,21.899999999999999,22.399999999999999,22.800000000000001,23.300000000000001,23.699999999999999,24.100000000000001,24.600000000000001,24.600000000000001,25.199999999999999,26.699999999999999,27.800000000000001,29.199999999999999,30.5,31.100000000000001],"z":[11.1,12.5,13.699999999999999,14.199999999999999,15,16.100000000000001,16.800000000000001,17.5,17.5,18.899999999999999,20.300000000000001,21.699999999999999,22.199999999999999,23.600000000000001,24.100000000000001,24.800000000000001,25.699999999999999,26.899999999999999,27.600000000000001,30.300000000000001,10.1,10.9,11.300000000000001,12.699999999999999,13.300000000000001,14.1,15,15.300000000000001,16.100000000000001,16.699999999999999,17.5,17.5,18.199999999999999,20.5,22.100000000000001,22.899999999999999,23.699999999999999,25.600000000000001,27.899999999999999,30,10.5,10.9,11.1,11.199999999999999,11.4,11.4,11.800000000000001,12.1,12.199999999999999,12.699999999999999,13.199999999999999,13.6,14.5,14.9,15.800000000000001,16.899999999999999,17.5,18.100000000000001,19.699999999999999,22.5],"alpha_stroke":1,"sizes":[10,100],"spans":[1,20],"type":"contour"}},"layout":{"margin":{"b":40,"l":60,"t":25,"r":10},"xaxis":{"domain":[0,1],"automargin":true,"title":[]},"yaxis":{"domain":[0,1],"automargin":true,"title":[]},"scene":{"zaxis":{"title":[]}},"hovermode":"closest","showlegend":false,"legend":{"yanchor":"top","y":0.5}},"source":"A","config":{"modeBarButtonsToAdd":["hoverclosest","hovercompare"],"showSendToCloud":false},"data":[{"colorbar":{"title":"","ticklen":2,"len":0.5,"lenmode":"fraction","y":1,"yanchor":"top"},"colorscale":[["0","rgba(68,1,84,1)"],["0.0416666666666667","rgba(70,19,97,1)"],["0.0833333333333333","rgba(72,32,111,1)"],["0.125","rgba(71,45,122,1)"],["0.166666666666667","rgba(68,58,128,1)"],["0.208333333333333","rgba(64,70,135,1)"],["0.25","rgba(60,82,138,1)"],["0.291666666666667","rgba(56,93,140,1)"],["0.333333333333333","rgba(49,104,142,1)"],["0.375","rgba(46,114,142,1)"],["0.416666666666667","rgba(42,123,142,1)"],["0.458333333333333","rgba(38,133,141,1)"],["0.5","rgba(37,144,140,1)"],["0.541666666666667","rgba(33,154,138,1)"],["0.583333333333333","rgba(39,164,133,1)"],["0.625","rgba(47,174,127,1)"],["0.666666666666667","rgba(53,183,121,1)"],["0.708333333333333","rgba(79,191,110,1)"],["0.75","rgba(98,199,98,1)"],["0.791666666666667","rgba(119,207,85,1)"],["0.833333333333333","rgba(147,214,70,1)"],["0.875","rgba(172,220,52,1)"],["0.916666666666667","rgba(199,225,42,1)"],["0.958333333333333","rgba(226,228,40,1)"],["1","rgba(253,231,37,1)"]],"showscale":true,"x":[23.899999999999999,25.699999999999999,27.199999999999999,30,31.699999999999999,31.699999999999999,32.600000000000001,32.799999999999997,33.100000000000001,33.399999999999999,34.5,34.600000000000001,35.799999999999997,36.299999999999997,37.600000000000001,38,41.200000000000003,43.5,44.899999999999999,47.600000000000001,17.600000000000001,23.300000000000001,24.699999999999999,25.199999999999999,26.5,26.800000000000001,27.100000000000001,28,28.899999999999999,29.399999999999999,30.800000000000001,31.600000000000001,33.200000000000003,34.700000000000003,36.100000000000001,37.5,38.799999999999997,41.5,43.200000000000003,46.700000000000003,17.899999999999999,18.800000000000001,20.899999999999999,21.600000000000001,22.699999999999999,23.5,24.100000000000001,25.300000000000001,26.199999999999999,26.899999999999999,27.399999999999999,27.800000000000001,28.5,29.100000000000001,29.899999999999999,30.800000000000001,31.600000000000001,33.700000000000003,35.600000000000001,36.200000000000003],"y":[16.300000000000001,22.800000000000001,24.5,25.199999999999999,26.399999999999999,27.300000000000001,27.300000000000001,27.899999999999999,28.100000000000001,28.699999999999999,29,29.5,30.5,31.399999999999999,32.799999999999997,33.200000000000003,34.700000000000003,35.600000000000001,37.200000000000003,38,16.800000000000001,17.899999999999999,18.699999999999999,20.399999999999999,22.699999999999999,24.100000000000001,25.5,26.699999999999999,27.800000000000001,28.899999999999999,30.100000000000001,31.199999999999999,31.699999999999999,32.5,32.799999999999997,33.899999999999999,34.700000000000003,35.899999999999999,37.5,40.899999999999999,15.1,17.300000000000001,18.399999999999999,19.800000000000001,20.5,21.199999999999999,21.899999999999999,22.399999999999999,22.800000000000001,23.300000000000001,23.699999999999999,24.100000000000001,24.600000000000001,24.600000000000001,25.199999999999999,26.699999999999999,27.800000000000001,29.199999999999999,30.5,31.100000000000001],"z":[11.1,12.5,13.699999999999999,14.199999999999999,15,16.100000000000001,16.800000000000001,17.5,17.5,18.899999999999999,20.300000000000001,21.699999999999999,22.199999999999999,23.600000000000001,24.100000000000001,24.800000000000001,25.699999999999999,26.899999999999999,27.600000000000001,30.300000000000001,10.1,10.9,11.300000000000001,12.699999999999999,13.300000000000001,14.1,15,15.300000000000001,16.100000000000001,16.699999999999999,17.5,17.5,18.199999999999999,20.5,22.100000000000001,22.899999999999999,23.699999999999999,25.600000000000001,27.899999999999999,30,10.5,10.9,11.1,11.199999999999999,11.4,11.4,11.800000000000001,12.1,12.199999999999999,12.699999999999999,13.199999999999999,13.6,14.5,14.9,15.800000000000001,16.899999999999999,17.5,18.100000000000001,19.699999999999999,22.5],"type":"contour","line":{"color":"rgba(31,119,180,1)"},"xaxis":"x","yaxis":"y","frame":null}],"highlight":{"on":"plotly_click","persistent":false,"dynamic":false,"selectize":false,"opacityDim":0.20000000000000001,"selected":{"opacity":1},"debounce":0},"shinyEvents":["plotly_hover","plotly_click","plotly_selected","plotly_relayout","plotly_brushed","plotly_brushing","plotly_clickannotation","plotly_doubleclick","plotly_deselect","plotly_afterplot","plotly_sunburstclick"],"base_url":"https://plot.ly"},"evals":[],"jsHooks":[]}</script>
 </div>
 </div></div>
 <!-- ```{r,  warning=FALSE, message=FALSE} -->
@@ -988,8 +976,8 @@ First    0     0      0     0
 <p>Conditioning Plots (Coplots) show two variables at different ranges of third variable</p>
 <div class="cell custom3070 columns column-output-location" data-layout-align="center">
 <div class="column">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb36"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb36-1"><a aria-label="1"></a><span class="fu">coplot</span>(Top <span class="sc">~</span> First <span class="sc">|</span> Second<span class="sc">*</span>Area, </span>
-<span id="cb36-2"><a aria-label="2"></a>       <span class="at">data =</span> pinetree)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb36"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb36-1"><a></a><span class="fu">coplot</span>(Top <span class="sc">~</span> First <span class="sc">|</span> Second<span class="sc">*</span>Area, </span>
+<span id="cb36-2"><a></a>       <span class="at">data =</span> pinetree)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div><div class="column">
 <div class="cell-output-display">
 <div class="quarto-figure quarto-figure-center">
@@ -1005,17 +993,17 @@ First    0     0      0     0
 <p>Conditioning Plots (Coplots) show two variables at different ranges of third variable</p>
 <div class="cell custom3070 columns column-output-location" data-layout-align="center">
 <div class="column">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb37"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb37-1"><a aria-label="1"></a><span class="co"># install.packages("remotes")</span></span>
-<span id="cb37-2"><a aria-label="2"></a><span class="co"># remotes::install_github("mpru/ggcleveland")</span></span>
-<span id="cb37-3"><a aria-label="3"></a><span class="fu">library</span>(ggcleveland)</span>
-<span id="cb37-4"><a aria-label="4"></a><span class="fu">gg_coplot</span>(</span>
-<span id="cb37-5"><a aria-label="5"></a>  pinetree, </span>
-<span id="cb37-6"><a aria-label="6"></a>  <span class="at">x =</span> First, </span>
-<span id="cb37-7"><a aria-label="7"></a>  <span class="at">y =</span> Top, </span>
-<span id="cb37-8"><a aria-label="8"></a>  <span class="at">faceting =</span> Second, </span>
-<span id="cb37-9"><a aria-label="9"></a>  <span class="at">number_bins =</span> <span class="dv">6</span>, </span>
-<span id="cb37-10"><a aria-label="10"></a>  <span class="at">overlap =</span> <span class="dv">3</span><span class="sc">/</span><span class="dv">4</span></span>
-<span id="cb37-11"><a aria-label="11"></a>  )</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb37"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb37-1"><a></a><span class="co"># install.packages("remotes")</span></span>
+<span id="cb37-2"><a></a><span class="co"># remotes::install_github("mpru/ggcleveland")</span></span>
+<span id="cb37-3"><a></a><span class="fu">library</span>(ggcleveland)</span>
+<span id="cb37-4"><a></a><span class="fu">gg_coplot</span>(</span>
+<span id="cb37-5"><a></a>  pinetree, </span>
+<span id="cb37-6"><a></a>  <span class="at">x =</span> First, </span>
+<span id="cb37-7"><a></a>  <span class="at">y =</span> Top, </span>
+<span id="cb37-8"><a></a>  <span class="at">faceting =</span> Second, </span>
+<span id="cb37-9"><a></a>  <span class="at">number_bins =</span> <span class="dv">6</span>, </span>
+<span id="cb37-10"><a></a>  <span class="at">overlap =</span> <span class="dv">3</span><span class="sc">/</span><span class="dv">4</span></span>
+<span id="cb37-11"><a></a>  )</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div><div class="column">
 <div class="cell-output-display">
 <div class="quarto-figure quarto-figure-center">
@@ -1031,20 +1019,20 @@ First    0     0      0     0
 <p>Build plots in a single layout (R packages <code>patchwork</code> or <code>gridExtra</code>)</p>
 <div class="cell custom4060 columns column-output-location" data-layout-align="center">
 <div class="column">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb38"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb38-1"><a aria-label="1"></a>p1 <span class="ot">&lt;-</span> <span class="fu">ggplot</span>(testmarks) <span class="sc">+</span></span>
-<span id="cb38-2"><a aria-label="2"></a>  <span class="fu">aes</span>(<span class="at">y =</span> English, <span class="at">x =</span> Maths) <span class="sc">+</span> </span>
-<span id="cb38-3"><a aria-label="3"></a>  <span class="fu">geom_point</span>()</span>
-<span id="cb38-4"><a aria-label="4"></a></span>
-<span id="cb38-5"><a aria-label="5"></a>p2 <span class="ot">&lt;-</span> p1 <span class="sc">+</span> </span>
-<span id="cb38-6"><a aria-label="6"></a>  <span class="fu">stat_density_2d</span>(</span>
-<span id="cb38-7"><a aria-label="7"></a>    <span class="at">geom =</span> <span class="st">"raster"</span>,</span>
-<span id="cb38-8"><a aria-label="8"></a>    <span class="fu">aes</span>(<span class="at">fill =</span> <span class="fu">after_stat</span>(density)),</span>
-<span id="cb38-9"><a aria-label="9"></a>    <span class="at">contour =</span> <span class="cn">FALSE</span>) <span class="sc">+</span> </span>
-<span id="cb38-10"><a aria-label="10"></a>  <span class="fu">scale_fill_viridis_c</span>() <span class="sc">+</span> </span>
-<span id="cb38-11"><a aria-label="11"></a>  <span class="fu">guides</span>(<span class="at">fill=</span><span class="cn">FALSE</span>)</span>
-<span id="cb38-12"><a aria-label="12"></a></span>
-<span id="cb38-13"><a aria-label="13"></a><span class="fu">library</span>(patchwork)</span>
-<span id="cb38-14"><a aria-label="14"></a>p1 <span class="sc">/</span> p2</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb38"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb38-1"><a></a>p1 <span class="ot">&lt;-</span> <span class="fu">ggplot</span>(testmarks) <span class="sc">+</span></span>
+<span id="cb38-2"><a></a>  <span class="fu">aes</span>(<span class="at">y =</span> English, <span class="at">x =</span> Maths) <span class="sc">+</span> </span>
+<span id="cb38-3"><a></a>  <span class="fu">geom_point</span>()</span>
+<span id="cb38-4"><a></a></span>
+<span id="cb38-5"><a></a>p2 <span class="ot">&lt;-</span> p1 <span class="sc">+</span> </span>
+<span id="cb38-6"><a></a>  <span class="fu">stat_density_2d</span>(</span>
+<span id="cb38-7"><a></a>    <span class="at">geom =</span> <span class="st">"raster"</span>,</span>
+<span id="cb38-8"><a></a>    <span class="fu">aes</span>(<span class="at">fill =</span> <span class="fu">after_stat</span>(density)),</span>
+<span id="cb38-9"><a></a>    <span class="at">contour =</span> <span class="cn">FALSE</span>) <span class="sc">+</span> </span>
+<span id="cb38-10"><a></a>  <span class="fu">scale_fill_viridis_c</span>() <span class="sc">+</span> </span>
+<span id="cb38-11"><a></a>  <span class="fu">guides</span>(<span class="at">fill=</span><span class="cn">FALSE</span>)</span>
+<span id="cb38-12"><a></a></span>
+<span id="cb38-13"><a></a><span class="fu">library</span>(patchwork)</span>
+<span id="cb38-14"><a></a>p1 <span class="sc">/</span> p2</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div><div class="column">
 <div class="cell-output-display">
 <div class="quarto-figure quarto-figure-center">
@@ -1336,80 +1324,42 @@ First    0     0      0     0
       });
     </script>
     
-
     <script>
-
       // htmlwidgets need to know to resize themselves when slides are shown/hidden.
-
       // Fire the "slideenter" event (handled by htmlwidgets.js) when the current
-
       // slide changes (different for each slide format).
-
       (function () {
-
         // dispatch for htmlwidgets
-
         function fireSlideEnter() {
-
           const event = window.document.createEvent("Event");
-
           event.initEvent("slideenter", true, true);
-
           window.document.dispatchEvent(event);
-
         }
-
-    
 
         function fireSlideChanged(previousSlide, currentSlide) {
-
           fireSlideEnter();
 
-    
-
           // dispatch for shiny
-
           if (window.jQuery) {
-
             if (previousSlide) {
-
               window.jQuery(previousSlide).trigger("hidden");
-
             }
-
             if (currentSlide) {
-
               window.jQuery(currentSlide).trigger("shown");
-
             }
-
           }
-
         }
-
-    
 
         // hookup for slidy
-
         if (window.w3c_slidy) {
-
           window.w3c_slidy.add_observer(function (slide_num) {
-
             // slide_num starts at position 1
-
             fireSlideChanged(null, w3c_slidy.slides[slide_num - 1]);
-
           });
-
         }
 
-    
-
       })();
-
     </script>
-
-    
 
     <script id="quarto-html-after-body" type="application/javascript">
       window.document.addEventListener("DOMContentLoaded", function (event) {

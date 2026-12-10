@@ -6,8 +6,8 @@
 <script src="../site_libs/quarto-html/tippy.umd.min.js"></script>
 <link href="../site_libs/quarto-html/tippy.css" rel="stylesheet">
 <link href="../site_libs/quarto-html/light-border.css" rel="stylesheet">
-<link href="../site_libs/quarto-html/quarto-syntax-highlighting-bf27225e3a48a9273f3daa8f8e829971.css" rel="stylesheet" id="quarto-text-highlighting-styles"><meta charset="utf-8">
-  <meta name="generator" content="quarto-1.10.19">
+<link href="../site_libs/quarto-html/quarto-syntax-highlighting-7f8f88aac4f3542376d5c11b86a4c14d.css" rel="stylesheet" id="quarto-text-highlighting-styles"><meta charset="utf-8">
+  <meta name="generator" content="quarto-1.9.37">
 
   <title>161250 Data Analysis – Statistical Inference</title>
   <meta name="apple-mobile-web-app-capable" content="yes">
@@ -19,13 +19,10 @@
     /* Default styles provided by pandoc.
     ** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
     */
+    code{white-space: pre-wrap;}
     span.smallcaps{font-variant: small-caps;}
-    div.columns{display: flex; gap: 1.5em;}
-    div.column{flex: auto;}
-    @media screen {
-    div.columns{gap: min(4vw, 1.5em);}
-    div.column{overflow-x: auto;}
-    }
+    div.columns{display: flex; gap: min(4vw, 1.5em);}
+    div.column{flex: auto; overflow-x: auto;}
     div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
     ul.task-list{list-style: none;}
     ul.task-list li input[type="checkbox"] {
@@ -276,19 +273,19 @@ standard deviation <span class="math inline">\(\sigma\)</span>.</p>
 </div></div>
 <div class="cell columns column-output-location" data-layout-align="center">
 <div class="column">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb1"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb1-1"><a aria-label="1"></a>qd <span class="ot">&lt;-</span> <span class="fu">tibble</span>(</span>
-<span id="cb1-2"><a aria-label="2"></a>  <span class="at">Chest =</span> <span class="dv">33</span><span class="sc">:</span><span class="dv">48</span>, </span>
-<span id="cb1-3"><a aria-label="3"></a>  <span class="at">Count =</span> <span class="fu">c</span>(<span class="dv">3</span>, <span class="dv">18</span>, <span class="dv">81</span>, <span class="dv">185</span>, <span class="dv">420</span>, <span class="dv">749</span>, <span class="dv">1073</span>, <span class="dv">1079</span>, </span>
-<span id="cb1-4"><a aria-label="4"></a>            <span class="dv">934</span>, <span class="dv">658</span>, <span class="dv">370</span>, <span class="dv">92</span>, <span class="dv">50</span>, <span class="dv">21</span>, <span class="dv">4</span>, <span class="dv">1</span>),</span>
-<span id="cb1-5"><a aria-label="5"></a>  <span class="at">Prob =</span> Count <span class="sc">/</span> <span class="fu">sum</span>(Count)</span>
-<span id="cb1-6"><a aria-label="6"></a>  )</span>
-<span id="cb1-7"><a aria-label="7"></a></span>
-<span id="cb1-8"><a aria-label="8"></a>qd <span class="sc">|&gt;</span> </span>
-<span id="cb1-9"><a aria-label="9"></a>  <span class="fu">ggplot</span>() <span class="sc">+</span></span>
-<span id="cb1-10"><a aria-label="10"></a>  <span class="fu">aes</span>(<span class="at">x =</span> Chest, <span class="at">y =</span> Count) <span class="sc">+</span></span>
-<span id="cb1-11"><a aria-label="11"></a>  <span class="fu">geom_col</span>() <span class="sc">+</span></span>
-<span id="cb1-12"><a aria-label="12"></a>  <span class="fu">xlab</span>(<span class="st">""</span>) <span class="sc">+</span> <span class="fu">ylab</span>(<span class="st">""</span>) <span class="sc">+</span></span>
-<span id="cb1-13"><a aria-label="13"></a>  <span class="fu">ggtitle</span>(<span class="st">"Chest circumferences of Scottish soldiers"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb1"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb1-1"><a></a>qd <span class="ot">&lt;-</span> <span class="fu">tibble</span>(</span>
+<span id="cb1-2"><a></a>  <span class="at">Chest =</span> <span class="dv">33</span><span class="sc">:</span><span class="dv">48</span>, </span>
+<span id="cb1-3"><a></a>  <span class="at">Count =</span> <span class="fu">c</span>(<span class="dv">3</span>, <span class="dv">18</span>, <span class="dv">81</span>, <span class="dv">185</span>, <span class="dv">420</span>, <span class="dv">749</span>, <span class="dv">1073</span>, <span class="dv">1079</span>, </span>
+<span id="cb1-4"><a></a>            <span class="dv">934</span>, <span class="dv">658</span>, <span class="dv">370</span>, <span class="dv">92</span>, <span class="dv">50</span>, <span class="dv">21</span>, <span class="dv">4</span>, <span class="dv">1</span>),</span>
+<span id="cb1-5"><a></a>  <span class="at">Prob =</span> Count <span class="sc">/</span> <span class="fu">sum</span>(Count)</span>
+<span id="cb1-6"><a></a>  )</span>
+<span id="cb1-7"><a></a></span>
+<span id="cb1-8"><a></a>qd <span class="sc">|&gt;</span> </span>
+<span id="cb1-9"><a></a>  <span class="fu">ggplot</span>() <span class="sc">+</span></span>
+<span id="cb1-10"><a></a>  <span class="fu">aes</span>(<span class="at">x =</span> Chest, <span class="at">y =</span> Count) <span class="sc">+</span></span>
+<span id="cb1-11"><a></a>  <span class="fu">geom_col</span>() <span class="sc">+</span></span>
+<span id="cb1-12"><a></a>  <span class="fu">xlab</span>(<span class="st">""</span>) <span class="sc">+</span> <span class="fu">ylab</span>(<span class="st">""</span>) <span class="sc">+</span></span>
+<span id="cb1-13"><a></a>  <span class="fu">ggtitle</span>(<span class="st">"Chest circumferences of Scottish soldiers"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div><div class="column">
 <div class="cell-output-display">
 <div class="quarto-figure quarto-figure-center">
@@ -303,43 +300,43 @@ standard deviation <span class="math inline">\(\sigma\)</span>.</p>
 <h2>Quetelet’s dataset</h2>
 <p>Every soldier was measured so we can treat this as the population, and <span class="math inline">\(\mu\)</span> = 39.83 and <span class="math inline">\(\sigma\)</span> = 2.05 as population parameters. Let’s take some samples of size <span class="math inline">\(n\)</span> = 6 from this population.</p>
 <div class="cell" data-layout-align="center">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb2"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb2-1"><a aria-label="1"></a><span class="co"># Convert to a long vector of values</span></span>
-<span id="cb2-2"><a aria-label="2"></a>qd_long <span class="ot">&lt;-</span> <span class="fu">rep</span>(qd<span class="sc">$</span>Chest, qd<span class="sc">$</span>Count)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb2"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb2-1"><a></a><span class="co"># Convert to a long vector of values</span></span>
+<span id="cb2-2"><a></a>qd_long <span class="ot">&lt;-</span> <span class="fu">rep</span>(qd<span class="sc">$</span>Chest, qd<span class="sc">$</span>Count)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
 <div class="fragment">
 <div class="cell" data-layout-align="center">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb3"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb3-1"><a aria-label="1"></a><span class="co"># A single sample</span></span>
-<span id="cb3-2"><a aria-label="2"></a><span class="fu">sample</span>(qd_long, <span class="at">size =</span> <span class="dv">6</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb3"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb3-1"><a></a><span class="co"># A single sample</span></span>
+<span id="cb3-2"><a></a><span class="fu">sample</span>(qd_long, <span class="at">size =</span> <span class="dv">6</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
-<pre><code>[1] 38 41 40 40 37 43</code></pre>
+<pre><code>[1] 40 39 39 41 38 38</code></pre>
 </div>
 </div>
 </div>
 <div class="fragment">
 <div class="cell" data-layout-align="center">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb5"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb5-1"><a aria-label="1"></a><span class="co"># Ten samples</span></span>
-<span id="cb5-2"><a aria-label="2"></a><span class="fu">map</span>(<span class="dv">1</span><span class="sc">:</span><span class="dv">7</span>, <span class="sc">~</span> <span class="fu">sample</span>(qd_long, <span class="at">size =</span> <span class="dv">6</span>))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb5"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb5-1"><a></a><span class="co"># Ten samples</span></span>
+<span id="cb5-2"><a></a><span class="fu">map</span>(<span class="dv">1</span><span class="sc">:</span><span class="dv">7</span>, <span class="sc">~</span> <span class="fu">sample</span>(qd_long, <span class="at">size =</span> <span class="dv">6</span>))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
 <pre><code>[[1]]
-[1] 39 41 40 40 42 38
+[1] 40 37 43 38 39 39
 
 [[2]]
-[1] 45 39 34 39 39 38
+[1] 42 41 40 39 38 36
 
 [[3]]
-[1] 42 40 41 36 38 41
+[1] 39 38 42 41 42 40
 
 [[4]]
-[1] 39 39 42 40 42 38
+[1] 43 38 40 37 38 39
 
 [[5]]
-[1] 38 36 41 37 38 39
+[1] 40 37 39 39 40 40
 
 [[6]]
-[1] 41 39 40 41 40 41
+[1] 40 40 40 43 37 41
 
 [[7]]
-[1] 39 40 41 39 37 39</code></pre>
+[1] 41 43 45 37 40 35</code></pre>
 </div>
 </div>
 </div>
@@ -348,38 +345,38 @@ standard deviation <span class="math inline">\(\sigma\)</span>.</p>
 <h2>Quetelet’s dataset</h2>
 <p>Every soldier was measured so we can treat this as the population, and <span class="math inline">\(\mu\)</span> = 39.83 and <span class="math inline">\(\sigma\)</span> = 2.05 as population parameters. Let’s take some samples of size <span class="math inline">\(n\)</span> = 6 from this population.</p>
 <div class="cell" data-layout-align="center">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb7"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb7-1"><a aria-label="1"></a><span class="co"># Convert to a long vector of values</span></span>
-<span id="cb7-2"><a aria-label="2"></a>qd_long <span class="ot">&lt;-</span> <span class="fu">rep</span>(qd<span class="sc">$</span>Chest, qd<span class="sc">$</span>Count)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb7"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb7-1"><a></a><span class="co"># Convert to a long vector of values</span></span>
+<span id="cb7-2"><a></a>qd_long <span class="ot">&lt;-</span> <span class="fu">rep</span>(qd<span class="sc">$</span>Chest, qd<span class="sc">$</span>Count)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
 <div class="fragment">
 <div class="cell" data-layout-align="center">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb8"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb8-1"><a aria-label="1"></a><span class="co"># Put ten samples in a tibble</span></span>
-<span id="cb8-2"><a aria-label="2"></a>q_samples <span class="ot">&lt;-</span> <span class="fu">tibble</span>( <span class="at">sample =</span> <span class="fu">as_factor</span>(<span class="dv">1</span><span class="sc">:</span><span class="dv">10</span>) ) <span class="sc">|&gt;</span> </span>
-<span id="cb8-3"><a aria-label="3"></a>  <span class="fu">mutate</span>( </span>
-<span id="cb8-4"><a aria-label="4"></a>    <span class="at">values =</span> <span class="fu">map</span>(sample, <span class="sc">~</span> <span class="fu">sample</span>(qd_long, <span class="at">size =</span> <span class="dv">6</span>)) </span>
-<span id="cb8-5"><a aria-label="5"></a>    ) <span class="sc">|&gt;</span> </span>
-<span id="cb8-6"><a aria-label="6"></a>  <span class="fu">unnest</span>()</span>
-<span id="cb8-7"><a aria-label="7"></a></span>
-<span id="cb8-8"><a aria-label="8"></a><span class="fu">head</span>(q_samples, <span class="dv">15</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb8"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb8-1"><a></a><span class="co"># Put ten samples in a tibble</span></span>
+<span id="cb8-2"><a></a>q_samples <span class="ot">&lt;-</span> <span class="fu">tibble</span>( <span class="at">sample =</span> <span class="fu">as_factor</span>(<span class="dv">1</span><span class="sc">:</span><span class="dv">10</span>) ) <span class="sc">|&gt;</span> </span>
+<span id="cb8-3"><a></a>  <span class="fu">mutate</span>( </span>
+<span id="cb8-4"><a></a>    <span class="at">values =</span> <span class="fu">map</span>(sample, <span class="sc">~</span> <span class="fu">sample</span>(qd_long, <span class="at">size =</span> <span class="dv">6</span>)) </span>
+<span id="cb8-5"><a></a>    ) <span class="sc">|&gt;</span> </span>
+<span id="cb8-6"><a></a>  <span class="fu">unnest</span>()</span>
+<span id="cb8-7"><a></a></span>
+<span id="cb8-8"><a></a><span class="fu">head</span>(q_samples, <span class="dv">15</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
 <pre><code># A tibble: 15 × 2
    sample values
    &lt;fct&gt;   &lt;int&gt;
- 1 1          43
- 2 1          38
+ 1 1          44
+ 2 1          39
  3 1          38
- 4 1          38
- 5 1          40
- 6 1          41
+ 4 1          40
+ 5 1          39
+ 6 1          43
  7 2          41
- 8 2          40
- 9 2          42
-10 2          40
-11 2          37
+ 8 2          41
+ 9 2          38
+10 2          41
+11 2          40
 12 2          39
-13 3          41
-14 3          40
-15 3          36</code></pre>
+13 3          38
+14 3          37
+15 3          41</code></pre>
 </div>
 </div>
 </div>
@@ -388,39 +385,39 @@ standard deviation <span class="math inline">\(\sigma\)</span>.</p>
 <h2>Quetelet’s dataset</h2>
 <p>Every soldier was measured so we can treat this as the population, and <span class="math inline">\(\mu\)</span> = 39.83 and <span class="math inline">\(\sigma\)</span> = 2.05 as population parameters. Let’s take some samples of size <span class="math inline">\(n\)</span> = 6 from this population.</p>
 <div class="cell" data-layout-align="center">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb10"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb10-1"><a aria-label="1"></a><span class="co"># Convert to a long vector of values</span></span>
-<span id="cb10-2"><a aria-label="2"></a>qd_long <span class="ot">&lt;-</span> <span class="fu">rep</span>(qd<span class="sc">$</span>Chest, qd<span class="sc">$</span>Count)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb10"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb10-1"><a></a><span class="co"># Convert to a long vector of values</span></span>
+<span id="cb10-2"><a></a>qd_long <span class="ot">&lt;-</span> <span class="fu">rep</span>(qd<span class="sc">$</span>Chest, qd<span class="sc">$</span>Count)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
 <div class="cell" data-layout-align="center">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb11"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb11-1"><a aria-label="1"></a><span class="co"># Put ten samples in a tibble</span></span>
-<span id="cb11-2"><a aria-label="2"></a>q_samples <span class="ot">&lt;-</span> <span class="fu">tibble</span>( <span class="at">sample =</span> <span class="fu">as_factor</span>(<span class="dv">1</span><span class="sc">:</span><span class="dv">10</span>) ) <span class="sc">|&gt;</span> </span>
-<span id="cb11-3"><a aria-label="3"></a>  <span class="fu">mutate</span>( </span>
-<span id="cb11-4"><a aria-label="4"></a>    <span class="at">values =</span> <span class="fu">map</span>(sample, <span class="sc">~</span> <span class="fu">sample</span>(qd_long, <span class="at">size =</span> <span class="dv">6</span>)) </span>
-<span id="cb11-5"><a aria-label="5"></a>    ) <span class="sc">|&gt;</span> </span>
-<span id="cb11-6"><a aria-label="6"></a>  <span class="fu">unnest</span>()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb11"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb11-1"><a></a><span class="co"># Put ten samples in a tibble</span></span>
+<span id="cb11-2"><a></a>q_samples <span class="ot">&lt;-</span> <span class="fu">tibble</span>( <span class="at">sample =</span> <span class="fu">as_factor</span>(<span class="dv">1</span><span class="sc">:</span><span class="dv">10</span>) ) <span class="sc">|&gt;</span> </span>
+<span id="cb11-3"><a></a>  <span class="fu">mutate</span>( </span>
+<span id="cb11-4"><a></a>    <span class="at">values =</span> <span class="fu">map</span>(sample, <span class="sc">~</span> <span class="fu">sample</span>(qd_long, <span class="at">size =</span> <span class="dv">6</span>)) </span>
+<span id="cb11-5"><a></a>    ) <span class="sc">|&gt;</span> </span>
+<span id="cb11-6"><a></a>  <span class="fu">unnest</span>()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
 <div class="fragment">
 <div class="cell" data-layout-align="center">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb12"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb12-1"><a aria-label="1"></a><span class="co"># Calculate means of each sample</span></span>
-<span id="cb12-2"><a aria-label="2"></a>sample_means <span class="ot">&lt;-</span> q_samples <span class="sc">|&gt;</span> </span>
-<span id="cb12-3"><a aria-label="3"></a>  <span class="fu">group_by</span>(sample) <span class="sc">|&gt;</span> </span>
-<span id="cb12-4"><a aria-label="4"></a>  <span class="fu">summarise</span>(<span class="at">mean =</span> <span class="fu">mean</span>(values))</span>
-<span id="cb12-5"><a aria-label="5"></a></span>
-<span id="cb12-6"><a aria-label="6"></a>sample_means</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb12"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb12-1"><a></a><span class="co"># Calculate means of each sample</span></span>
+<span id="cb12-2"><a></a>sample_means <span class="ot">&lt;-</span> q_samples <span class="sc">|&gt;</span> </span>
+<span id="cb12-3"><a></a>  <span class="fu">group_by</span>(sample) <span class="sc">|&gt;</span> </span>
+<span id="cb12-4"><a></a>  <span class="fu">summarise</span>(<span class="at">mean =</span> <span class="fu">mean</span>(values))</span>
+<span id="cb12-5"><a></a></span>
+<span id="cb12-6"><a></a>sample_means</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
 <pre><code># A tibble: 10 × 2
    sample  mean
    &lt;fct&gt;  &lt;dbl&gt;
- 1 1       40.3
- 2 2       41  
- 3 3       39.5
- 4 4       39  
- 5 5       40.3
- 6 6       39.5
- 7 7       39  
- 8 8       40  
- 9 9       40.3
-10 10      39.7</code></pre>
+ 1 1       39.7
+ 2 2       39.5
+ 3 3       40.2
+ 4 4       40.8
+ 5 5       39.7
+ 6 6       41.2
+ 7 7       40  
+ 8 8       40.5
+ 9 9       42.5
+10 10      39  </code></pre>
 </div>
 </div>
 </div>
@@ -430,41 +427,41 @@ standard deviation <span class="math inline">\(\sigma\)</span>.</p>
 <div class="columns">
 <div class="column" style="width:55%;">
 <div class="cell" data-layout-align="center">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb14"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb14-1"><a aria-label="1"></a><span class="co"># Make a function to do it all and plot</span></span>
-<span id="cb14-2"><a aria-label="2"></a>plot_samples <span class="ot">&lt;-</span> <span class="cf">function</span>(<span class="at">dat =</span> qd_long,</span>
-<span id="cb14-3"><a aria-label="3"></a>                         <span class="at">no_samples =</span> <span class="dv">12</span>,</span>
-<span id="cb14-4"><a aria-label="4"></a>                         <span class="at">sample_size =</span> <span class="dv">6</span>) {</span>
-<span id="cb14-5"><a aria-label="5"></a></span>
-<span id="cb14-6"><a aria-label="6"></a>  <span class="co"># Put samples in a tibble</span></span>
-<span id="cb14-7"><a aria-label="7"></a>  q_samples <span class="ot">&lt;-</span> <span class="fu">tibble</span>( </span>
-<span id="cb14-8"><a aria-label="8"></a>    <span class="at">sample =</span> <span class="fu">as_factor</span>(<span class="dv">1</span><span class="sc">:</span>no_samples),</span>
-<span id="cb14-9"><a aria-label="9"></a>    <span class="at">values =</span> <span class="fu">map</span>(sample, <span class="sc">~</span> <span class="fu">sample</span>(dat, <span class="at">size =</span> sample_size))</span>
-<span id="cb14-10"><a aria-label="10"></a>    ) <span class="sc">|&gt;</span> <span class="fu">unnest</span>()</span>
-<span id="cb14-11"><a aria-label="11"></a>  </span>
-<span id="cb14-12"><a aria-label="12"></a>  <span class="co"># Calculate means of each sample</span></span>
-<span id="cb14-13"><a aria-label="13"></a>  sample_means <span class="ot">&lt;-</span> q_samples <span class="sc">|&gt;</span> <span class="fu">group_by</span>(sample) <span class="sc">|&gt;</span> </span>
-<span id="cb14-14"><a aria-label="14"></a>    <span class="fu">summarise</span>(<span class="at">mean =</span> <span class="fu">mean</span>(values))</span>
-<span id="cb14-15"><a aria-label="15"></a>  </span>
-<span id="cb14-16"><a aria-label="16"></a>  <span class="fu">ggplot</span>() <span class="sc">+</span> </span>
-<span id="cb14-17"><a aria-label="17"></a>    <span class="fu">xlim</span>(<span class="fu">min</span>(dat), <span class="fu">max</span>(dat)) <span class="sc">+</span></span>
-<span id="cb14-18"><a aria-label="18"></a>    <span class="fu">geom_vline</span>(<span class="at">xintercept =</span> <span class="fu">mean</span>(dat), <span class="at">alpha =</span> .<span class="dv">4</span>) <span class="sc">+</span></span>
-<span id="cb14-19"><a aria-label="19"></a>    <span class="fu">geom_jitter</span>(</span>
-<span id="cb14-20"><a aria-label="20"></a>      <span class="at">data =</span> q_samples,</span>
-<span id="cb14-21"><a aria-label="21"></a>      <span class="at">mapping =</span> <span class="fu">aes</span>(<span class="at">y =</span> sample, <span class="at">x =</span> values),</span>
-<span id="cb14-22"><a aria-label="22"></a>      <span class="at">width =</span> <span class="dv">0</span>, <span class="at">height =</span> <span class="fl">0.1</span>, <span class="at">alpha =</span> .<span class="dv">8</span></span>
-<span id="cb14-23"><a aria-label="23"></a>      ) <span class="sc">+</span> </span>
-<span id="cb14-24"><a aria-label="24"></a>    <span class="fu">geom_point</span>(</span>
-<span id="cb14-25"><a aria-label="25"></a>      <span class="at">data =</span> sample_means,</span>
-<span id="cb14-26"><a aria-label="26"></a>      <span class="at">mapping =</span> <span class="fu">aes</span>(<span class="at">y =</span> sample, <span class="at">x =</span> mean),</span>
-<span id="cb14-27"><a aria-label="27"></a>      <span class="at">shape =</span> <span class="dv">15</span>, <span class="at">size =</span> <span class="dv">3</span>, </span>
-<span id="cb14-28"><a aria-label="28"></a>      <span class="at">colour =</span> <span class="st">"dark orange"</span></span>
-<span id="cb14-29"><a aria-label="29"></a>      ) <span class="sc">+</span></span>
-<span id="cb14-30"><a aria-label="30"></a>    <span class="fu">ggtitle</span>(<span class="fu">paste</span>(<span class="st">"Sample size ="</span>, sample_size))</span>
-<span id="cb14-31"><a aria-label="31"></a>}</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb14"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb14-1"><a></a><span class="co"># Make a function to do it all and plot</span></span>
+<span id="cb14-2"><a></a>plot_samples <span class="ot">&lt;-</span> <span class="cf">function</span>(<span class="at">dat =</span> qd_long,</span>
+<span id="cb14-3"><a></a>                         <span class="at">no_samples =</span> <span class="dv">12</span>,</span>
+<span id="cb14-4"><a></a>                         <span class="at">sample_size =</span> <span class="dv">6</span>) {</span>
+<span id="cb14-5"><a></a></span>
+<span id="cb14-6"><a></a>  <span class="co"># Put samples in a tibble</span></span>
+<span id="cb14-7"><a></a>  q_samples <span class="ot">&lt;-</span> <span class="fu">tibble</span>( </span>
+<span id="cb14-8"><a></a>    <span class="at">sample =</span> <span class="fu">as_factor</span>(<span class="dv">1</span><span class="sc">:</span>no_samples),</span>
+<span id="cb14-9"><a></a>    <span class="at">values =</span> <span class="fu">map</span>(sample, <span class="sc">~</span> <span class="fu">sample</span>(dat, <span class="at">size =</span> sample_size))</span>
+<span id="cb14-10"><a></a>    ) <span class="sc">|&gt;</span> <span class="fu">unnest</span>()</span>
+<span id="cb14-11"><a></a>  </span>
+<span id="cb14-12"><a></a>  <span class="co"># Calculate means of each sample</span></span>
+<span id="cb14-13"><a></a>  sample_means <span class="ot">&lt;-</span> q_samples <span class="sc">|&gt;</span> <span class="fu">group_by</span>(sample) <span class="sc">|&gt;</span> </span>
+<span id="cb14-14"><a></a>    <span class="fu">summarise</span>(<span class="at">mean =</span> <span class="fu">mean</span>(values))</span>
+<span id="cb14-15"><a></a>  </span>
+<span id="cb14-16"><a></a>  <span class="fu">ggplot</span>() <span class="sc">+</span> </span>
+<span id="cb14-17"><a></a>    <span class="fu">xlim</span>(<span class="fu">min</span>(dat), <span class="fu">max</span>(dat)) <span class="sc">+</span></span>
+<span id="cb14-18"><a></a>    <span class="fu">geom_vline</span>(<span class="at">xintercept =</span> <span class="fu">mean</span>(dat), <span class="at">alpha =</span> .<span class="dv">4</span>) <span class="sc">+</span></span>
+<span id="cb14-19"><a></a>    <span class="fu">geom_jitter</span>(</span>
+<span id="cb14-20"><a></a>      <span class="at">data =</span> q_samples,</span>
+<span id="cb14-21"><a></a>      <span class="at">mapping =</span> <span class="fu">aes</span>(<span class="at">y =</span> sample, <span class="at">x =</span> values),</span>
+<span id="cb14-22"><a></a>      <span class="at">width =</span> <span class="dv">0</span>, <span class="at">height =</span> <span class="fl">0.1</span>, <span class="at">alpha =</span> .<span class="dv">8</span></span>
+<span id="cb14-23"><a></a>      ) <span class="sc">+</span> </span>
+<span id="cb14-24"><a></a>    <span class="fu">geom_point</span>(</span>
+<span id="cb14-25"><a></a>      <span class="at">data =</span> sample_means,</span>
+<span id="cb14-26"><a></a>      <span class="at">mapping =</span> <span class="fu">aes</span>(<span class="at">y =</span> sample, <span class="at">x =</span> mean),</span>
+<span id="cb14-27"><a></a>      <span class="at">shape =</span> <span class="dv">15</span>, <span class="at">size =</span> <span class="dv">3</span>, </span>
+<span id="cb14-28"><a></a>      <span class="at">colour =</span> <span class="st">"dark orange"</span></span>
+<span id="cb14-29"><a></a>      ) <span class="sc">+</span></span>
+<span id="cb14-30"><a></a>    <span class="fu">ggtitle</span>(<span class="fu">paste</span>(<span class="st">"Sample size ="</span>, sample_size))</span>
+<span id="cb14-31"><a></a>}</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
 </div><div class="column" style="width:45%;">
 <div class="cell" data-layout-align="center">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb15"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb15-1"><a aria-label="1"></a><span class="fu">plot_samples</span>(<span class="at">sample_size =</span> <span class="dv">6</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb15"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb15-1"><a></a><span class="fu">plot_samples</span>(<span class="at">sample_size =</span> <span class="dv">6</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output-display">
 <div class="quarto-figure quarto-figure-center">
 <figure>
@@ -481,13 +478,13 @@ standard deviation <span class="math inline">\(\sigma\)</span>.</p>
 <div class="column" style="width:40%;">
 <p>Let’s compare the distribution of means for different sample sizes <em>across the samples</em>.</p>
 <div class="cell" data-layout-align="center">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb16"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb16-1"><a aria-label="1"></a><span class="fu">plot_samples</span>(<span class="at">sample_size =</span> <span class="dv">3</span>)</span>
-<span id="cb16-2"><a aria-label="2"></a><span class="fu">plot_samples</span>(<span class="at">sample_size =</span> <span class="dv">5</span>)</span>
-<span id="cb16-3"><a aria-label="3"></a><span class="fu">plot_samples</span>(<span class="at">sample_size =</span> <span class="dv">10</span>)</span>
-<span id="cb16-4"><a aria-label="4"></a><span class="fu">plot_samples</span>(<span class="at">sample_size =</span> <span class="dv">20</span>)</span>
-<span id="cb16-5"><a aria-label="5"></a><span class="fu">plot_samples</span>(<span class="at">sample_size =</span> <span class="dv">50</span>)</span>
-<span id="cb16-6"><a aria-label="6"></a><span class="fu">plot_samples</span>(<span class="at">sample_size =</span> <span class="dv">100</span>)</span>
-<span id="cb16-7"><a aria-label="7"></a><span class="fu">plot_samples</span>(<span class="at">sample_size =</span> <span class="dv">200</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb16"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb16-1"><a></a><span class="fu">plot_samples</span>(<span class="at">sample_size =</span> <span class="dv">3</span>)</span>
+<span id="cb16-2"><a></a><span class="fu">plot_samples</span>(<span class="at">sample_size =</span> <span class="dv">5</span>)</span>
+<span id="cb16-3"><a></a><span class="fu">plot_samples</span>(<span class="at">sample_size =</span> <span class="dv">10</span>)</span>
+<span id="cb16-4"><a></a><span class="fu">plot_samples</span>(<span class="at">sample_size =</span> <span class="dv">20</span>)</span>
+<span id="cb16-5"><a></a><span class="fu">plot_samples</span>(<span class="at">sample_size =</span> <span class="dv">50</span>)</span>
+<span id="cb16-6"><a></a><span class="fu">plot_samples</span>(<span class="at">sample_size =</span> <span class="dv">100</span>)</span>
+<span id="cb16-7"><a></a><span class="fu">plot_samples</span>(<span class="at">sample_size =</span> <span class="dv">200</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
 </div><div class="column" style="width:60%;">
 <div class="cell" data-layout-align="center">
@@ -607,19 +604,19 @@ so <span class="math inline">\(\{ 37.02 , 42.64\}\)</span>.</p>
 <li>As <span class="math inline">\(df \rightarrow \infty\)</span>, <span class="math inline">\(t \rightarrow Z\)</span>.</li>
 </ul>
 <div class="cell" data-layout-align="center">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb17"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb17-1"><a aria-label="1"></a>p <span class="ot">&lt;-</span> <span class="fu">expand_grid</span>(</span>
-<span id="cb17-2"><a aria-label="2"></a>  <span class="at">df =</span> <span class="fu">c</span>(<span class="dv">2</span>, <span class="dv">5</span>, <span class="cn">Inf</span>),</span>
-<span id="cb17-3"><a aria-label="3"></a>  <span class="at">x =</span> <span class="fu">seq</span>(<span class="sc">-</span><span class="dv">4</span>, <span class="dv">4</span>, <span class="at">by =</span> .<span class="dv">01</span>)</span>
-<span id="cb17-4"><a aria-label="4"></a>  ) <span class="sc">|&gt;</span> </span>
-<span id="cb17-5"><a aria-label="5"></a>  <span class="fu">mutate</span>(</span>
-<span id="cb17-6"><a aria-label="6"></a>    <span class="at">Density =</span> <span class="fu">dt</span>(<span class="at">x =</span> x, <span class="at">df =</span> df),</span>
-<span id="cb17-7"><a aria-label="7"></a>    <span class="st">`</span><span class="at">degrees of freedom</span><span class="st">`</span> <span class="ot">=</span> <span class="fu">as_factor</span>(df)</span>
-<span id="cb17-8"><a aria-label="8"></a>  ) <span class="sc">|&gt;</span> </span>
-<span id="cb17-9"><a aria-label="9"></a>  <span class="fu">ggplot</span>() <span class="sc">+</span></span>
-<span id="cb17-10"><a aria-label="10"></a>  <span class="fu">aes</span>(<span class="at">x =</span> x, <span class="at">y =</span> Density, </span>
-<span id="cb17-11"><a aria-label="11"></a>      <span class="at">group =</span> <span class="st">`</span><span class="at">degrees of freedom</span><span class="st">`</span>, </span>
-<span id="cb17-12"><a aria-label="12"></a>      <span class="at">colour =</span> <span class="st">`</span><span class="at">degrees of freedom</span><span class="st">`</span>) <span class="sc">+</span></span>
-<span id="cb17-13"><a aria-label="13"></a>  <span class="fu">geom_line</span>()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb17"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb17-1"><a></a>p <span class="ot">&lt;-</span> <span class="fu">expand_grid</span>(</span>
+<span id="cb17-2"><a></a>  <span class="at">df =</span> <span class="fu">c</span>(<span class="dv">2</span>, <span class="dv">5</span>, <span class="cn">Inf</span>),</span>
+<span id="cb17-3"><a></a>  <span class="at">x =</span> <span class="fu">seq</span>(<span class="sc">-</span><span class="dv">4</span>, <span class="dv">4</span>, <span class="at">by =</span> .<span class="dv">01</span>)</span>
+<span id="cb17-4"><a></a>  ) <span class="sc">|&gt;</span> </span>
+<span id="cb17-5"><a></a>  <span class="fu">mutate</span>(</span>
+<span id="cb17-6"><a></a>    <span class="at">Density =</span> <span class="fu">dt</span>(<span class="at">x =</span> x, <span class="at">df =</span> df),</span>
+<span id="cb17-7"><a></a>    <span class="st">`</span><span class="at">degrees of freedom</span><span class="st">`</span> <span class="ot">=</span> <span class="fu">as_factor</span>(df)</span>
+<span id="cb17-8"><a></a>  ) <span class="sc">|&gt;</span> </span>
+<span id="cb17-9"><a></a>  <span class="fu">ggplot</span>() <span class="sc">+</span></span>
+<span id="cb17-10"><a></a>  <span class="fu">aes</span>(<span class="at">x =</span> x, <span class="at">y =</span> Density, </span>
+<span id="cb17-11"><a></a>      <span class="at">group =</span> <span class="st">`</span><span class="at">degrees of freedom</span><span class="st">`</span>, </span>
+<span id="cb17-12"><a></a>      <span class="at">colour =</span> <span class="st">`</span><span class="at">degrees of freedom</span><span class="st">`</span>) <span class="sc">+</span></span>
+<span id="cb17-13"><a></a>  <span class="fu">geom_line</span>()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
 </div><div class="column" style="width:60%;">
 <div class="cell" data-layout-align="center">
@@ -656,7 +653,7 @@ T = \frac{\bar X - \mu} {s/\sqrt{n}}
 \]</span> where <span class="math inline">\(\hat \theta\)</span> is the sample estimate of <span class="math inline">\(\theta\)</span> and <span class="math inline">\(t\)</span> is a quantile from the <span class="math inline">\(t\)</span> distribution with the appropriate degrees of freedom.</p>
 <p>For example, to get the <span class="math inline">\(t\)</span> score for a 95% confidence interval with 9 degrees of freedom:</p>
 <div class="cell" data-layout-align="center">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb18"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb18-1"><a aria-label="1"></a><span class="fu">qt</span>(<span class="at">p =</span> <span class="fl">0.975</span>, <span class="at">df =</span> <span class="dv">9</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb18"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb18-1"><a></a><span class="fu">qt</span>(<span class="at">p =</span> <span class="fl">0.975</span>, <span class="at">df =</span> <span class="dv">9</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
 <pre><code>[1] 2.262157</code></pre>
 </div>
@@ -678,24 +675,24 @@ T = \frac{\bar X - \mu} {s/\sqrt{n}}
 <div class="absolute" style="top: 45%; left: 0px; ">
 <p>A sample of size <span class="math inline">\(n\)</span> = 6 from Quetelet data</p>
 <div class="cell" data-layout-align="center">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb20"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb20-1"><a aria-label="1"></a>n1 <span class="ot">&lt;-</span> <span class="dv">6</span>; df1 <span class="ot">&lt;-</span> n1<span class="dv">-1</span></span>
-<span id="cb20-2"><a aria-label="2"></a>( dq1 <span class="ot">&lt;-</span> <span class="fu">sample</span>(qd_long, <span class="at">size =</span> n1) )</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb20"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb20-1"><a></a>n1 <span class="ot">&lt;-</span> <span class="dv">6</span>; df1 <span class="ot">&lt;-</span> n1<span class="dv">-1</span></span>
+<span id="cb20-2"><a></a>( dq1 <span class="ot">&lt;-</span> <span class="fu">sample</span>(qd_long, <span class="at">size =</span> n1) )</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
 <pre><code>[1] 39 42 38 36 40 38</code></pre>
 </div>
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb22"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb22-1"><a aria-label="1"></a>( mean1 <span class="ot">&lt;-</span> <span class="fu">mean</span>(dq1) )</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb22"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb22-1"><a></a>( mean1 <span class="ot">&lt;-</span> <span class="fu">mean</span>(dq1) )</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
 <pre><code>[1] 38.83333</code></pre>
 </div>
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb24"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb24-1"><a aria-label="1"></a>( sd1 <span class="ot">&lt;-</span> <span class="fu">sd</span>(dq1) )</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb24"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb24-1"><a></a>( sd1 <span class="ot">&lt;-</span> <span class="fu">sd</span>(dq1) )</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
 <pre><code>[1] 2.041241</code></pre>
 </div>
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb26"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb26-1"><a aria-label="1"></a>( t1 <span class="ot">&lt;-</span> <span class="fu">qt</span>(<span class="fu">c</span>(<span class="fl">0.025</span>, <span class="fl">0.975</span>), <span class="at">df =</span> df1) )</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb26"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb26-1"><a></a>( t1 <span class="ot">&lt;-</span> <span class="fu">qt</span>(<span class="fu">c</span>(<span class="fl">0.025</span>, <span class="fl">0.975</span>), <span class="at">df =</span> df1) )</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
 <pre><code>[1] -2.570582  2.570582</code></pre>
 </div>
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb28"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb28-1"><a aria-label="1"></a>mean1 <span class="sc">+</span> t1 <span class="sc">*</span> sd1 <span class="sc">/</span> <span class="fu">sqrt</span>(n1)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb28"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb28-1"><a></a>mean1 <span class="sc">+</span> t1 <span class="sc">*</span> sd1 <span class="sc">/</span> <span class="fu">sqrt</span>(n1)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
 <pre><code>[1] 36.69118 40.97548</code></pre>
 </div>
@@ -706,7 +703,7 @@ T = \frac{\bar X - \mu} {s/\sqrt{n}}
 <div class="absolute" style="top: 45%; right: 0px; ">
 <p>Or, more simply…</p>
 <div class="cell" data-layout-align="center">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb30"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb30-1"><a aria-label="1"></a><span class="fu">t.test</span>(dq1)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb30"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb30-1"><a></a><span class="fu">t.test</span>(dq1)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
 <pre><code>
     One Sample t-test
@@ -753,10 +750,10 @@ mean of x
 <h2>Example: growth of alfalfa</h2>
 <p>Say a farmer has 9 paddocks of alfalfa. He’s hired a new manager, and wants to know if, on average, this year’s crop is different to last year’s. He measures the yield for each paddock in year 1 and year 2, and calculates the difference.</p>
 <div class="cell" data-layout-align="center">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb32"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb32-1"><a aria-label="1"></a>year1 <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="fl">0.8</span>, <span class="fl">1.3</span>, <span class="fl">1.7</span>, <span class="fl">1.7</span>, <span class="fl">1.8</span>, <span class="fl">2.0</span>, <span class="fl">2.0</span>, <span class="fl">2.0</span>, <span class="fl">2.2</span>)</span>
-<span id="cb32-2"><a aria-label="2"></a>year2 <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="fl">0.7</span>, <span class="fl">1.4</span>, <span class="fl">1.8</span>, <span class="fl">1.8</span>, <span class="fl">2.0</span>, <span class="fl">2.0</span>, <span class="fl">2.1</span>, <span class="fl">2.1</span>, <span class="fl">2.2</span>)</span>
-<span id="cb32-3"><a aria-label="3"></a>diff <span class="ot">&lt;-</span> year2 <span class="sc">-</span> year1</span>
-<span id="cb32-4"><a aria-label="4"></a>( xbar <span class="ot">&lt;-</span> <span class="fu">mean</span>(diff) ) ; ( s <span class="ot">&lt;-</span> <span class="fu">sd</span>(diff) )</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb32"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb32-1"><a></a>year1 <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="fl">0.8</span>, <span class="fl">1.3</span>, <span class="fl">1.7</span>, <span class="fl">1.7</span>, <span class="fl">1.8</span>, <span class="fl">2.0</span>, <span class="fl">2.0</span>, <span class="fl">2.0</span>, <span class="fl">2.2</span>)</span>
+<span id="cb32-2"><a></a>year2 <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="fl">0.7</span>, <span class="fl">1.4</span>, <span class="fl">1.8</span>, <span class="fl">1.8</span>, <span class="fl">2.0</span>, <span class="fl">2.0</span>, <span class="fl">2.1</span>, <span class="fl">2.1</span>, <span class="fl">2.2</span>)</span>
+<span id="cb32-3"><a></a>diff <span class="ot">&lt;-</span> year2 <span class="sc">-</span> year1</span>
+<span id="cb32-4"><a></a>( xbar <span class="ot">&lt;-</span> <span class="fu">mean</span>(diff) ) ; ( s <span class="ot">&lt;-</span> <span class="fu">sd</span>(diff) )</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
 <pre><code>[1] 0.06666667</code></pre>
 </div>
@@ -780,14 +777,14 @@ Is that convincing different from zero?</p>
 <span class="math inline">\(\ \ \ \ \ \mu_0 = 0\)</span> is the hypothesised value of the mean and<br>
 <span class="math inline">\(\ \ \ \ \ \text{SE}(\bar x) = s/\sqrt{n}\)</span> is the (estimated) standard error of the sample mean.</p>
 <div class="cell" data-layout-align="center">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb35"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb35-1"><a aria-label="1"></a>( t0 <span class="ot">&lt;-</span> (xbar <span class="sc">-</span> <span class="dv">0</span>) <span class="sc">/</span> ( s <span class="sc">/</span> <span class="fu">sqrt</span>(<span class="dv">9</span>) ) )</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb35"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb35-1"><a></a>( t0 <span class="ot">&lt;-</span> (xbar <span class="sc">-</span> <span class="dv">0</span>) <span class="sc">/</span> ( s <span class="sc">/</span> <span class="fu">sqrt</span>(<span class="dv">9</span>) ) )</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
 <pre><code>[1] 2.309401</code></pre>
 </div>
 </div>
 <p>The <em>p</em>-value is <span class="math inline">\(\text{Pr}(|t_{df=8}| &gt; t_0)\)</span></p>
 <div class="cell" data-layout-align="center">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb37"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb37-1"><a aria-label="1"></a><span class="dv">2</span> <span class="sc">*</span> <span class="fu">pt</span>(t0, <span class="at">df =</span> <span class="dv">8</span>, <span class="at">lower =</span> F)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb37"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb37-1"><a></a><span class="dv">2</span> <span class="sc">*</span> <span class="fu">pt</span>(t0, <span class="at">df =</span> <span class="dv">8</span>, <span class="at">lower =</span> F)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
 <pre><code>[1] 0.04973556</code></pre>
 </div>
@@ -812,7 +809,7 @@ Is that convincing different from zero?</p>
 <p><span class="math inline">\(\ \ \ \ \ H_0: \mu = 0\)</span>, that is, the mean difference is zero.</p>
 <p>This can be done more easily:</p>
 <div class="cell" data-layout-align="center">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb39"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb39-1"><a aria-label="1"></a><span class="fu">t.test</span>(diff)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb39"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb39-1"><a></a><span class="fu">t.test</span>(diff)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
 <pre><code>
     One Sample t-test
@@ -924,7 +921,7 @@ sample estimates:
 <div class="columns">
 <div class="column">
 <div class="cell" data-layout-align="center">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb41"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb41-1"><a aria-label="1"></a><span class="fu">power.t.test</span>(<span class="at">n =</span> <span class="dv">10</span>, <span class="at">delta =</span> <span class="dv">1</span>, <span class="at">sd =</span> <span class="dv">1</span>, <span class="at">sig.level =</span> <span class="fl">0.05</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb41"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb41-1"><a></a><span class="fu">power.t.test</span>(<span class="at">n =</span> <span class="dv">10</span>, <span class="at">delta =</span> <span class="dv">1</span>, <span class="at">sd =</span> <span class="dv">1</span>, <span class="at">sig.level =</span> <span class="fl">0.05</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
 <pre><code>
      Two-sample t test power calculation 
@@ -941,7 +938,7 @@ NOTE: n is number in *each* group</code></pre>
 </div>
 </div><div class="column">
 <div class="cell" data-layout-align="center">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb43"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb43-1"><a aria-label="1"></a><span class="fu">power.t.test</span>(<span class="at">n =</span> <span class="dv">50</span>, <span class="at">delta =</span> <span class="dv">1</span>, <span class="at">sd =</span> <span class="dv">1</span>, <span class="at">sig.level =</span> <span class="fl">0.05</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb43"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb43-1"><a></a><span class="fu">power.t.test</span>(<span class="at">n =</span> <span class="dv">50</span>, <span class="at">delta =</span> <span class="dv">1</span>, <span class="at">sd =</span> <span class="dv">1</span>, <span class="at">sig.level =</span> <span class="fl">0.05</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
 <pre><code>
      Two-sample t test power calculation 
@@ -1011,8 +1008,8 @@ we simply use <span class="math inline">\(s^2_1\)</span> and <span class="math i
 <h2>Validity of equal variance assumption</h2>
 <p>We can test the null hypothesis that the variances are equal using either a Bartlett’s test or Levene’s test. Levene’s is generally favourable over Bartlett’s.</p>
 <div class="cell" data-layout-align="center">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb45"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb45-1"><a aria-label="1"></a>tv <span class="ot">=</span> <span class="fu">read_csv</span>(<span class="st">"../data/tv.csv"</span>)</span>
-<span id="cb45-2"><a aria-label="2"></a>car<span class="sc">::</span><span class="fu">leveneTest</span>(TELETIME<span class="sc">~</span><span class="fu">factor</span>(SEX), <span class="at">data=</span>tv)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb45"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb45-1"><a></a>tv <span class="ot">=</span> <span class="fu">read_csv</span>(<span class="st">"../data/tv.csv"</span>)</span>
+<span id="cb45-2"><a></a>car<span class="sc">::</span><span class="fu">leveneTest</span>(TELETIME<span class="sc">~</span><span class="fu">factor</span>(SEX), <span class="at">data=</span>tv)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
 <pre><code>Levene's Test for Homogeneity of Variance (center = median)
       Df F value  Pr(&gt;F)  
@@ -1028,7 +1025,7 @@ Signif. codes:  0 '***' 0.001 '**' 0.01 '*' 0.05 '.' 0.1 ' ' 1</code></pre>
 <h2>Validity of equal variance assumption</h2>
 <p><em>t</em>-test assuming equal variances:</p>
 <div class="cell" data-layout-align="center">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb47"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb47-1"><a aria-label="1"></a><span class="fu">t.test</span>(TELETIME <span class="sc">~</span> <span class="fu">factor</span>(SEX), <span class="at">var.equal =</span> <span class="cn">TRUE</span>, <span class="at">data=</span>tv)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb47"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb47-1"><a></a><span class="fu">t.test</span>(TELETIME <span class="sc">~</span> <span class="fu">factor</span>(SEX), <span class="at">var.equal =</span> <span class="cn">TRUE</span>, <span class="at">data=</span>tv)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
 <pre><code>
     Two Sample t-test
@@ -1045,7 +1042,7 @@ mean in group 1 mean in group 2
 </div>
 <p><em>t</em>-test <em>not</em> assuming equal variances (Welch test):</p>
 <div class="cell" data-layout-align="center">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb49"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb49-1"><a aria-label="1"></a><span class="fu">t.test</span>(TELETIME <span class="sc">~</span> <span class="fu">factor</span>(SEX), <span class="at">data=</span>tv)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb49"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb49-1"><a></a><span class="fu">t.test</span>(TELETIME <span class="sc">~</span> <span class="fu">factor</span>(SEX), <span class="at">data=</span>tv)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
 <pre><code>
     Welch Two Sample t-test
@@ -1070,7 +1067,7 @@ Alternative hypothesis: <span class="math inline">\(p \ne 0.5\)</span></p>
 <div class="column">
 <p>Is the population 50:50?</p>
 <div class="cell" data-layout-align="center">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb51"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb51-1"><a aria-label="1"></a><span class="fu">prop.test</span>(<span class="dv">450</span>, <span class="dv">1000</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb51"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb51-1"><a></a><span class="fu">prop.test</span>(<span class="dv">450</span>, <span class="dv">1000</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
 <pre><code>
     1-sample proportions test with continuity correction
@@ -1088,7 +1085,7 @@ sample estimates:
 </div><div class="column">
 <p>An exact version of the test</p>
 <div class="cell" data-layout-align="center">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb53"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb53-1"><a aria-label="1"></a><span class="fu">binom.test</span>(<span class="fu">c</span>(<span class="dv">450</span>, <span class="dv">550</span>))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb53"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb53-1"><a></a><span class="fu">binom.test</span>(<span class="fu">c</span>(<span class="dv">450</span>, <span class="dv">550</span>))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
 <pre><code>
     Exact binomial test
@@ -1106,7 +1103,7 @@ probability of success
 </div></div>
 <p>To test for a proportion other than 0.5</p>
 <div class="cell" data-layout-align="center">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb55"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb55-1"><a aria-label="1"></a><span class="fu">binom.test</span>(<span class="fu">c</span>(<span class="dv">450</span>, <span class="dv">550</span>), <span class="at">p =</span> <span class="dv">3</span><span class="sc">/</span><span class="dv">4</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb55"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb55-1"><a></a><span class="fu">binom.test</span>(<span class="fu">c</span>(<span class="dv">450</span>, <span class="dv">550</span>), <span class="at">p =</span> <span class="dv">3</span><span class="sc">/</span><span class="dv">4</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
 <pre><code>
     Exact binomial test
@@ -1127,9 +1124,9 @@ probability of success
 <p>Data on smokers in four group of patients<br>
 (from Fleiss, 1981, <em>Statistical methods for rates and proportions</em>).</p>
 <div class="cell" data-layout-align="center">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb57"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb57-1"><a aria-label="1"></a>smokers  <span class="ot">&lt;-</span> <span class="fu">c</span>( <span class="dv">83</span>, <span class="dv">90</span>, <span class="dv">129</span>, <span class="dv">70</span> )</span>
-<span id="cb57-2"><a aria-label="2"></a>patients <span class="ot">&lt;-</span> <span class="fu">c</span>( <span class="dv">86</span>, <span class="dv">93</span>, <span class="dv">136</span>, <span class="dv">82</span> )</span>
-<span id="cb57-3"><a aria-label="3"></a><span class="fu">prop.test</span>(smokers, patients)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb57"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb57-1"><a></a>smokers  <span class="ot">&lt;-</span> <span class="fu">c</span>( <span class="dv">83</span>, <span class="dv">90</span>, <span class="dv">129</span>, <span class="dv">70</span> )</span>
+<span id="cb57-2"><a></a>patients <span class="ot">&lt;-</span> <span class="fu">c</span>( <span class="dv">86</span>, <span class="dv">93</span>, <span class="dv">136</span>, <span class="dv">82</span> )</span>
+<span id="cb57-3"><a></a><span class="fu">prop.test</span>(smokers, patients)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
 <pre><code>
     4-sample test for equality of proportions without continuity correction
@@ -1155,8 +1152,8 @@ sample estimates:
 <div class="columns">
 <div class="column">
 <div class="cell" data-layout-align="center">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb59"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb59-1"><a aria-label="1"></a><span class="fu">set.seed</span>(<span class="dv">123</span>)</span>
-<span id="cb59-2"><a aria-label="2"></a><span class="fu">shapiro.test</span>(<span class="fu">rnorm</span>(<span class="dv">50</span>, <span class="at">mean=</span><span class="dv">100</span>))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb59"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb59-1"><a></a><span class="fu">set.seed</span>(<span class="dv">123</span>)</span>
+<span id="cb59-2"><a></a><span class="fu">shapiro.test</span>(<span class="fu">rnorm</span>(<span class="dv">50</span>, <span class="at">mean=</span><span class="dv">100</span>))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
 <pre><code>
     Shapiro-Wilk normality test
@@ -1167,8 +1164,8 @@ W = 0.98928, p-value = 0.9279</code></pre>
 </div>
 </div><div class="column">
 <div class="cell" data-layout-align="center">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb61"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb61-1"><a aria-label="1"></a><span class="fu">set.seed</span>(<span class="dv">123</span>)</span>
-<span id="cb61-2"><a aria-label="2"></a><span class="fu">ks.test</span>(<span class="fu">rnorm</span>(<span class="dv">50</span>), <span class="st">"pnorm"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb61"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb61-1"><a></a><span class="fu">set.seed</span>(<span class="dv">123</span>)</span>
+<span id="cb61-2"><a></a><span class="fu">ks.test</span>(<span class="fu">rnorm</span>(<span class="dv">50</span>), <span class="st">"pnorm"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
 <pre><code>
     Exact one-sample Kolmogorov-Smirnov test
@@ -1185,11 +1182,11 @@ alternative hypothesis: two-sided</code></pre>
 <section id="can-also-use-plots-to-assess-normality" class="slide level2">
 <h2>Can also use plots to assess normality</h2>
 <div class="cell" data-layout-align="center">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb63"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb63-1"><a aria-label="1"></a>tv <span class="ot">=</span> <span class="fu">read_csv</span>(<span class="st">"../data/tv.csv"</span>)</span>
-<span id="cb63-2"><a aria-label="2"></a></span>
-<span id="cb63-3"><a aria-label="3"></a><span class="fu">ggplot</span>(tv, <span class="fu">aes</span>(<span class="at">sample =</span> TELETIME)) <span class="sc">+</span> </span>
-<span id="cb63-4"><a aria-label="4"></a>  <span class="fu">stat_qq</span>() <span class="sc">+</span> <span class="fu">stat_qq_line</span>() <span class="sc">+</span></span>
-<span id="cb63-5"><a aria-label="5"></a>  <span class="fu">labs</span>(<span class="at">title =</span> <span class="st">"Normal quantile plot for TV viewing times"</span>) </span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb63"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb63-1"><a></a>tv <span class="ot">=</span> <span class="fu">read_csv</span>(<span class="st">"../data/tv.csv"</span>)</span>
+<span id="cb63-2"><a></a></span>
+<span id="cb63-3"><a></a><span class="fu">ggplot</span>(tv, <span class="fu">aes</span>(<span class="at">sample =</span> TELETIME)) <span class="sc">+</span> </span>
+<span id="cb63-4"><a></a>  <span class="fu">stat_qq</span>() <span class="sc">+</span> <span class="fu">stat_qq_line</span>() <span class="sc">+</span></span>
+<span id="cb63-5"><a></a>  <span class="fu">labs</span>(<span class="at">title =</span> <span class="st">"Normal quantile plot for TV viewing times"</span>) </span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 
 </div>
 <img data-src="5-inference_files/figure-revealjs/unnamed-chunk-42-1.png" class="quarto-figure quarto-figure-center r-stretch" width="384"></section>
@@ -1285,8 +1282,8 @@ alternative hypothesis: two-sided</code></pre>
 <p>Sometimes, no “good” value of <span class="math inline">\(\lambda\)</span> can be found.</p>
 </div><div class="column" style="width:60%;">
 <div class="cell" data-layout-align="center">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb64"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb64-1"><a aria-label="1"></a><span class="fu">library</span>(lindia)</span>
-<span id="cb64-2"><a aria-label="2"></a><span class="fu">gg_boxcox</span>(<span class="fu">lm</span>(rangitikei<span class="sc">$</span>vehicle <span class="sc">~</span> <span class="dv">1</span>))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb64"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb64-1"><a></a><span class="fu">library</span>(lindia)</span>
+<span id="cb64-2"><a></a><span class="fu">gg_boxcox</span>(<span class="fu">lm</span>(rangitikei<span class="sc">$</span>vehicle <span class="sc">~</span> <span class="dv">1</span>))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output-display">
 <div class="quarto-figure quarto-figure-center">
 <figure>
@@ -1313,30 +1310,30 @@ alternative hypothesis: two-sided</code></pre>
 <p>Brain weights of <code>Animals</code> data are right-skewed.</p>
 <div class="cell columns column-output-location" data-layout-align="center" data-tbl-cap="Lower and upper confidence limits">
 <div class="column">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb65"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb65-1"><a aria-label="1"></a><span class="fu">data</span>(Animals, <span class="at">package =</span> <span class="st">"MASS"</span>)</span>
-<span id="cb65-2"><a aria-label="2"></a></span>
-<span id="cb65-3"><a aria-label="3"></a><span class="fu">bind_cols</span>( </span>
-<span id="cb65-4"><a aria-label="4"></a>  <span class="co"># confidence intervals on raw data</span></span>
-<span id="cb65-5"><a aria-label="5"></a>  <span class="st">`</span><span class="at">raw x</span><span class="st">`</span> <span class="ot">=</span> Animals <span class="sc">|&gt;</span> </span>
-<span id="cb65-6"><a aria-label="6"></a>    <span class="fu">pull</span>(brain) <span class="sc">|&gt;</span> </span>
-<span id="cb65-7"><a aria-label="7"></a>    <span class="fu">t.test</span>() <span class="sc">|&gt;</span> </span>
-<span id="cb65-8"><a aria-label="8"></a>    <span class="fu">pluck</span>(<span class="st">"conf.int"</span>),</span>
-<span id="cb65-9"><a aria-label="9"></a>  <span class="co"># confidence intervals on log-transformed data</span></span>
-<span id="cb65-10"><a aria-label="10"></a>  <span class="st">`</span><span class="at">log x</span><span class="st">`</span> <span class="ot">=</span> Animals <span class="sc">|&gt;</span> </span>
-<span id="cb65-11"><a aria-label="11"></a>    <span class="fu">pull</span>(brain) <span class="sc">|&gt;</span> </span>
-<span id="cb65-12"><a aria-label="12"></a>    <span class="fu">log</span>() <span class="sc">|&gt;</span> </span>
-<span id="cb65-13"><a aria-label="13"></a>    <span class="fu">t.test</span>() <span class="sc">|&gt;</span> </span>
-<span id="cb65-14"><a aria-label="14"></a>    <span class="fu">pluck</span>(<span class="st">"conf.int"</span>),</span>
-<span id="cb65-15"><a aria-label="15"></a>  <span class="co"># confidence intervals on log-transformed data </span></span>
-<span id="cb65-16"><a aria-label="16"></a>  <span class="co"># and then back-transformed</span></span>
-<span id="cb65-17"><a aria-label="17"></a>  <span class="st">`</span><span class="at">log x, CIs back-transformed</span><span class="st">`</span> <span class="ot">=</span> Animals <span class="sc">|&gt;</span> </span>
-<span id="cb65-18"><a aria-label="18"></a>    <span class="fu">pull</span>(brain) <span class="sc">|&gt;</span> </span>
-<span id="cb65-19"><a aria-label="19"></a>    <span class="fu">log</span>() <span class="sc">|&gt;</span> </span>
-<span id="cb65-20"><a aria-label="20"></a>    <span class="fu">t.test</span>() <span class="sc">|&gt;</span> </span>
-<span id="cb65-21"><a aria-label="21"></a>    <span class="fu">pluck</span>(<span class="st">"conf.int"</span>) <span class="sc">|&gt;</span></span>
-<span id="cb65-22"><a aria-label="22"></a>    <span class="fu">exp</span>()</span>
-<span id="cb65-23"><a aria-label="23"></a>  ) <span class="sc">|&gt;</span> </span>
-<span id="cb65-24"><a aria-label="24"></a>  <span class="fu">kable</span>()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb65"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb65-1"><a></a><span class="fu">data</span>(Animals, <span class="at">package =</span> <span class="st">"MASS"</span>)</span>
+<span id="cb65-2"><a></a></span>
+<span id="cb65-3"><a></a><span class="fu">bind_cols</span>( </span>
+<span id="cb65-4"><a></a>  <span class="co"># confidence intervals on raw data</span></span>
+<span id="cb65-5"><a></a>  <span class="st">`</span><span class="at">raw x</span><span class="st">`</span> <span class="ot">=</span> Animals <span class="sc">|&gt;</span> </span>
+<span id="cb65-6"><a></a>    <span class="fu">pull</span>(brain) <span class="sc">|&gt;</span> </span>
+<span id="cb65-7"><a></a>    <span class="fu">t.test</span>() <span class="sc">|&gt;</span> </span>
+<span id="cb65-8"><a></a>    <span class="fu">pluck</span>(<span class="st">"conf.int"</span>),</span>
+<span id="cb65-9"><a></a>  <span class="co"># confidence intervals on log-transformed data</span></span>
+<span id="cb65-10"><a></a>  <span class="st">`</span><span class="at">log x</span><span class="st">`</span> <span class="ot">=</span> Animals <span class="sc">|&gt;</span> </span>
+<span id="cb65-11"><a></a>    <span class="fu">pull</span>(brain) <span class="sc">|&gt;</span> </span>
+<span id="cb65-12"><a></a>    <span class="fu">log</span>() <span class="sc">|&gt;</span> </span>
+<span id="cb65-13"><a></a>    <span class="fu">t.test</span>() <span class="sc">|&gt;</span> </span>
+<span id="cb65-14"><a></a>    <span class="fu">pluck</span>(<span class="st">"conf.int"</span>),</span>
+<span id="cb65-15"><a></a>  <span class="co"># confidence intervals on log-transformed data </span></span>
+<span id="cb65-16"><a></a>  <span class="co"># and then back-transformed</span></span>
+<span id="cb65-17"><a></a>  <span class="st">`</span><span class="at">log x, CIs back-transformed</span><span class="st">`</span> <span class="ot">=</span> Animals <span class="sc">|&gt;</span> </span>
+<span id="cb65-18"><a></a>    <span class="fu">pull</span>(brain) <span class="sc">|&gt;</span> </span>
+<span id="cb65-19"><a></a>    <span class="fu">log</span>() <span class="sc">|&gt;</span> </span>
+<span id="cb65-20"><a></a>    <span class="fu">t.test</span>() <span class="sc">|&gt;</span> </span>
+<span id="cb65-21"><a></a>    <span class="fu">pluck</span>(<span class="st">"conf.int"</span>) <span class="sc">|&gt;</span></span>
+<span id="cb65-22"><a></a>    <span class="fu">exp</span>()</span>
+<span id="cb65-23"><a></a>  ) <span class="sc">|&gt;</span> </span>
+<span id="cb65-24"><a></a>  <span class="fu">kable</span>()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div><div class="column">
 <div class="cell-output-display">
 <table class="caption-top">
@@ -1376,13 +1373,13 @@ alternative hypothesis: two-sided</code></pre>
 <p>Rank the <span class="math inline">\(X\)</span> and <span class="math inline">\(Y\)</span> variables, and then obtain usual Pearson correlation coefficient.</p>
 <p>The plot shows non-parametric Spearman in the the upper triangle and parametric Pearson in the bottom triangle.</p>
 <div class="cell" data-layout-align="center">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb66"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb66-1"><a aria-label="1"></a><span class="fu">library</span>(GGally)</span>
-<span id="cb66-2"><a aria-label="2"></a></span>
-<span id="cb66-3"><a aria-label="3"></a>p <span class="ot">&lt;-</span> <span class="fu">ggpairs</span>(</span>
-<span id="cb66-4"><a aria-label="4"></a>  trees, </span>
-<span id="cb66-5"><a aria-label="5"></a>  <span class="at">upper =</span> <span class="fu">list</span>(<span class="at">continuous =</span> <span class="fu">wrap</span>(<span class="st">'cor'</span>, <span class="at">method =</span> <span class="st">"spearman"</span>)),</span>
-<span id="cb66-6"><a aria-label="6"></a>  <span class="at">lower =</span> <span class="fu">list</span>(<span class="at">continuous =</span> <span class="st">'cor'</span>) </span>
-<span id="cb66-7"><a aria-label="7"></a>  )</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb66"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb66-1"><a></a><span class="fu">library</span>(GGally)</span>
+<span id="cb66-2"><a></a></span>
+<span id="cb66-3"><a></a>p <span class="ot">&lt;-</span> <span class="fu">ggpairs</span>(</span>
+<span id="cb66-4"><a></a>  trees, </span>
+<span id="cb66-5"><a></a>  <span class="at">upper =</span> <span class="fu">list</span>(<span class="at">continuous =</span> <span class="fu">wrap</span>(<span class="st">'cor'</span>, <span class="at">method =</span> <span class="st">"spearman"</span>)),</span>
+<span id="cb66-6"><a></a>  <span class="at">lower =</span> <span class="fu">list</span>(<span class="at">continuous =</span> <span class="st">'cor'</span>) </span>
+<span id="cb66-7"><a></a>  )</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
 </div><div class="column">
 <div class="cell" data-layout-align="center">
@@ -1409,7 +1406,7 @@ Figure&nbsp;1: Comparison of Pearsonian and Spearman’s rank correlations
 <div class="columns">
 <div class="column">
 <div class="cell" data-layout-align="center">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb67"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb67-1"><a aria-label="1"></a><span class="fu">wilcox.test</span>(tv<span class="sc">$</span>TELETIME, <span class="at">mu=</span><span class="dv">1680</span>, <span class="at">conf.int=</span>T)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb67"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb67-1"><a></a><span class="fu">wilcox.test</span>(tv<span class="sc">$</span>TELETIME, <span class="at">mu=</span><span class="dv">1680</span>, <span class="at">conf.int=</span>T)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
 <pre><code>
     Wilcoxon signed rank exact test
@@ -1426,7 +1423,7 @@ sample estimates:
 </div>
 </div><div class="column">
 <div class="cell" data-layout-align="center">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb69"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb69-1"><a aria-label="1"></a><span class="fu">t.test</span>(tv<span class="sc">$</span>TELETIME, <span class="at">mu=</span><span class="dv">1680</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb69"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb69-1"><a></a><span class="fu">t.test</span>(tv<span class="sc">$</span>TELETIME, <span class="at">mu=</span><span class="dv">1680</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
 <pre><code>
     One Sample t-test
@@ -1451,7 +1448,7 @@ mean of x
 <div class="columns">
 <div class="column">
 <div class="cell" data-layout-align="center">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb71"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb71-1"><a aria-label="1"></a><span class="fu">wilcox.test</span>(rangitikei<span class="sc">$</span>people<span class="sc">~</span>rangitikei<span class="sc">$</span>time, <span class="at">conf.int=</span>T)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb71"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb71-1"><a></a><span class="fu">wilcox.test</span>(rangitikei<span class="sc">$</span>people<span class="sc">~</span>rangitikei<span class="sc">$</span>time, <span class="at">conf.int=</span>T)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
 <pre><code>
     Wilcoxon rank sum test with continuity correction
@@ -1468,7 +1465,7 @@ difference in location
 </div>
 </div><div class="column">
 <div class="cell" data-layout-align="center">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb73"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb73-1"><a aria-label="1"></a><span class="fu">t.test</span>(rangitikei<span class="sc">$</span>people<span class="sc">~</span>rangitikei<span class="sc">$</span>time)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb73"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb73-1"><a></a><span class="fu">t.test</span>(rangitikei<span class="sc">$</span>people<span class="sc">~</span>rangitikei<span class="sc">$</span>time)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
 <pre><code>
     Welch Two Sample t-test
@@ -1490,7 +1487,7 @@ mean in group 1 mean in group 2
 <div class="columns">
 <div class="column">
 <div class="cell" data-layout-align="center">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb75"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb75-1"><a aria-label="1"></a><span class="fu">kruskal.test</span>(rangitikei<span class="sc">$</span>people<span class="sc">~</span>rangitikei<span class="sc">$</span>time)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb75"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb75-1"><a></a><span class="fu">kruskal.test</span>(rangitikei<span class="sc">$</span>people<span class="sc">~</span>rangitikei<span class="sc">$</span>time)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
 <pre><code>
     Kruskal-Wallis rank sum test
@@ -1501,7 +1498,7 @@ Kruskal-Wallis chi-squared = 7.2171, df = 1, p-value = 0.007221</code></pre>
 </div>
 </div><div class="column">
 <div class="cell" data-layout-align="center">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb77"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb77-1"><a aria-label="1"></a><span class="fu">wilcox.test</span>(rangitikei<span class="sc">$</span>people<span class="sc">~</span>rangitikei<span class="sc">$</span>time)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb77"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb77-1"><a></a><span class="fu">wilcox.test</span>(rangitikei<span class="sc">$</span>people<span class="sc">~</span>rangitikei<span class="sc">$</span>time)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
 <pre><code>
     Wilcoxon rank sum test with continuity correction
@@ -1523,8 +1520,8 @@ alternative hypothesis: true location shift is not equal to 0</code></pre>
 </ol>
 <p>One sample hypothesis test example follows:</p>
 <div class="cell" data-layout-align="center">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb79"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb79-1"><a aria-label="1"></a><span class="fu">library</span>(exactRankTests)</span>
-<span id="cb79-2"><a aria-label="2"></a><span class="fu">perm.test</span>(tv<span class="sc">$</span>TELETIME, <span class="at">null.value=</span><span class="dv">1500</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb79"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb79-1"><a></a><span class="fu">library</span>(exactRankTests)</span>
+<span id="cb79-2"><a></a><span class="fu">perm.test</span>(tv<span class="sc">$</span>TELETIME, <span class="at">null.value=</span><span class="dv">1500</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
 <pre><code>
     1-sample Permutation Test
@@ -1539,7 +1536,7 @@ alternative hypothesis: true mu is not equal to 0</code></pre>
 <section id="two-group-comparison" class="slide level2">
 <h2>Two group comparison</h2>
 <div class="cell" data-layout-align="center">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb81"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb81-1"><a aria-label="1"></a><span class="fu">perm.test</span>(TELETIME<span class="sc">~</span>SEX, <span class="at">distribution =</span><span class="st">'exact'</span>, <span class="at">data=</span>tv)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb81"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb81-1"><a></a><span class="fu">perm.test</span>(TELETIME<span class="sc">~</span>SEX, <span class="at">distribution =</span><span class="st">'exact'</span>, <span class="at">data=</span>tv)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
 <pre><code>
     2-sample Permutation Test
@@ -1551,8 +1548,8 @@ alternative hypothesis: true mu is not equal to 0</code></pre>
 </div>
 <p>Also using a linear model fit (cover later)</p>
 <div class="cell" data-layout-align="center">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb83"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb83-1"><a aria-label="1"></a><span class="fu">library</span>(lmPerm)</span>
-<span id="cb83-2"><a aria-label="2"></a><span class="fu">summary</span>(<span class="fu">lmp</span>(TELETIME<span class="sc">~</span>SEX, <span class="at">data=</span>tv))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb83"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb83-1"><a></a><span class="fu">library</span>(lmPerm)</span>
+<span id="cb83-2"><a></a><span class="fu">summary</span>(<span class="fu">lmp</span>(TELETIME<span class="sc">~</span>SEX, <span class="at">data=</span>tv))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
 <pre><code>[1] "Settings:  unique SS : numeric variables centered"</code></pre>
 </div>
@@ -1821,80 +1818,42 @@ F-statistic: 0.5255 on 1 and 44 DF,  p-value: 0.4723 </code></pre>
       });
     </script>
     
-
     <script>
-
       // htmlwidgets need to know to resize themselves when slides are shown/hidden.
-
       // Fire the "slideenter" event (handled by htmlwidgets.js) when the current
-
       // slide changes (different for each slide format).
-
       (function () {
-
         // dispatch for htmlwidgets
-
         function fireSlideEnter() {
-
           const event = window.document.createEvent("Event");
-
           event.initEvent("slideenter", true, true);
-
           window.document.dispatchEvent(event);
-
         }
-
-    
 
         function fireSlideChanged(previousSlide, currentSlide) {
-
           fireSlideEnter();
 
-    
-
           // dispatch for shiny
-
           if (window.jQuery) {
-
             if (previousSlide) {
-
               window.jQuery(previousSlide).trigger("hidden");
-
             }
-
             if (currentSlide) {
-
               window.jQuery(currentSlide).trigger("shown");
-
             }
-
           }
-
         }
-
-    
 
         // hookup for slidy
-
         if (window.w3c_slidy) {
-
           window.w3c_slidy.add_observer(function (slide_num) {
-
             // slide_num starts at position 1
-
             fireSlideChanged(null, w3c_slidy.slides[slide_num - 1]);
-
           });
-
         }
 
-    
-
       })();
-
     </script>
-
-    
 
     <script id="quarto-html-after-body" type="application/javascript">
       window.document.addEventListener("DOMContentLoaded", function (event) {
