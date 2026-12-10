@@ -3060,7 +3060,7 @@
     "href": "slides/1-R-tidyverse.html#some-r-basics-1",
     "title": "Introduction: R, quarto, tidyverse",
     "section": "Some R basics",
-    "text": "Some R basics\n\nR coding can be hard to write from scratch. So do not hesitate to adopt R codes written by others. Search the internet for R code to do what you want to do. The usual copy and paste trick works!\nWarnings vs error messages: R gives warnings typically in orange and errors in red. A warning means your code likely ran but there is something you should be aware of while an error means your code did not run. We recommend first trying to understand what the error is saying, check for common mistakes (missing failing to close a bracket or quotation, misspelling, capitalization, etc. ), then try to google your error message."
+    "text": "Some R basics\n\nR coding can be hard to write from scratch. So do not hesitate to adopt R codes written by others. Search the internet for R code to do what you want to do.\nWarnings vs error messages: R gives warnings typically in orange and errors in red.\n\nA warning means your code likely ran but there is something you should be aware of while an error means your code did not run.\nWe recommend first trying to understand what the error is saying, check for common mistakes (missing failing to close a bracket or quotation, misspelling, capitalization, etc. ), then try to google your error message."
   },
   {
     "objectID": "slides/1-R-tidyverse.html#r-as-a-calulator",
@@ -3186,7 +3186,7 @@
     "href": "slides/1-R-tidyverse.html#welcome-to-the-tidyverse",
     "title": "Introduction: R, quarto, tidyverse",
     "section": "Welcome to the tidyverse",
-    "text": "Welcome to the tidyverse\nWe will be largely using the tidyverse suite of packages for data organisation, summarising, and plotting; see https://www.tidyverse.org/.\nLet’s load that package now:\n\nlibrary(tidyverse)\n\nRecommended reading to accompany this workshop is pages 1-11 of R for Data Science https://r4ds.hadley.nz/"
+    "text": "Welcome to the tidyverse\nWe will be largely using the tidyverse suite of packages for data organisation, summarising, and plotting; see https://www.tidyverse.org/.\nLet’s load that package now:\n\nlibrary(tidyverse)\n\nOptional reading to accompany this lecture is pages 1-11 of R for Data Science https://r4ds.hadley.nz/"
   },
   {
     "objectID": "slides/1-R-tidyverse.html#tidy-data",
@@ -3263,21 +3263,21 @@
     "href": "slides/1-R-tidyverse.html#common-data-issues",
     "title": "Introduction: R, quarto, tidyverse",
     "section": "Common data issues",
-    "text": "Common data issues\n\nSpelling, capitalization, typos, and white spaces\nthere are some handy functions in stringr and janitor packages case_when() in dplyr can be very helpful for rename or reclassifying observations\nNAs: there is a difference between not observed, not recorded, and not applicable. This difference requires understanding of the data and data entry process for that project\ncan remove NAs using na.omit(), !is.na(), na.rm=T, etc. depending on what function you are using. See help menu for more details\nMultiple types of data in a single column or wrong data type\ncan force a data class using as.numeric() for example\nMultiple entries of the same observation\njanitor package has a function get_dupes() to find duplicate entries or the distinct() function from dplyr."
+    "text": "Common data issues\n\nSpelling, capitalization, typos, and white spaces\nthere are some handy functions in stringr and janitor packages case_when() in dplyr can be very helpful for rename or reclassifying observations\nNAs: there is a difference between not observed, not recorded, and not applicable. This difference requires understanding of the data and data entry process for that project\ncan remove NAs using na.omit(), !is.na(), na.rm=T, etc. depending on what function you are using. See help menu for more details\nMultiple types of data in a single column or wrong data type\ncan force a data class using as.numeric() for example\nMultiple entries of the same observation\njanitor package has a function get\\_dupes() to find duplicate entries or the distinct() function from dplyr."
   },
   {
     "objectID": "slides/1-R-tidyverse.html#missing-data",
     "href": "slides/1-R-tidyverse.html#missing-data",
     "title": "Introduction: R, quarto, tidyverse",
     "section": "Missing Data",
-    "text": "Missing Data\nMissing completely at random (MCAR) is often used to mean there is there is no pattern to the missing data themselves or alternatively the missingness is not related to any other variable or data in the dataset.\nMissing at random (MAR) data is data conditionally missing at random.\nFor example a particular survey question, the response rate may differ depending on the respondent’s gender. In this situation, the actual missingness may be random but still related to the gender variable.\nMissing not at random (MNAR) is the pattern when missingness is related to other variables in the dataset, as well as the values of the missing data are not random.\nThere are also situations such as censoring where we just record a single value without actually measuring the variable of interest."
+    "text": "Missing Data\nMissing completely at random (MCAR) is often used to mean there is there is no pattern to the missing data themselves or alternatively the missingness is not related to any other variable or data in the dataset.\nMissing at random (MAR) data is data conditionally missing at random.\nFor example a particular survey question, the response rate may differ depending on the respondent's gender. In this situation, the actual missingness may be random but still related to the gender variable.\nMissing not at random (MNAR) is the pattern when missingness is related to other variables in the dataset, as well as the values of the missing data are not random.\nThere are also situations such as censoring where we just record a single value without actually measuring the variable of interest."
   },
   {
     "objectID": "slides/1-R-tidyverse.html#data-quality-checks-example",
     "href": "slides/1-R-tidyverse.html#data-quality-checks-example",
     "title": "Introduction: R, quarto, tidyverse",
     "section": "Data Quality Checks: Example",
-    "text": "Data Quality Checks: Example\nIt is a good idea to check the quality of secondary data sourced from elsewhere. For example, there could be missing values in the dataset. Consider the Telomeres data downloaded from https://rs.figshare.com/ndownloader/files/22850096\n\nurl &lt;- \"https://rs.figshare.com/ndownloader/files/22850096\"\ndestfile &lt;- \"rsos192136_si_001.xlsx\"\n\ncurl::curl_download(url, destfile)\n\n\nlibrary(readxl)\nrsos192136_si_001 &lt;- read_excel(\"../data/rsos192136_si_001.xlsx\")\n\nThe missingness of data can be quickly explored using many R packages. The downloaded Telomeres dataset contain many missing values.\n\nlibrary(VIM)\n\nres &lt;- rsos192136_si_001 |&gt; \n  aggr(sortVar=TRUE) |&gt; \n  summary() |&gt; \n  pluck(\"combinations\")"
+    "text": "Data Quality Checks: Example\nIt is a good idea to check the quality of secondary data sourced from elsewhere. For example, there could be missing values in the dataset. Consider the Telomeres data downloaded from https://rs.figshare.com/ndownloader/files/22850096\n\nurl &lt;- \"https://rs.figshare.com/ndownloader/files/22850096\"\ndestfile &lt;- \"rsos192136_si_001.xlsx\"\n\ncurl::curl_download(url, destfile)\n\n\nlibrary(readxl)\nrsos192136_si_001 &lt;- read_excel(\"../data/rsos192136_si_001.xlsx\")\n\nThe missingness of data can be quickly explored using many R packages. The downloaded Telomeres dataset contain many missing values."
   },
   {
     "objectID": "slides/1-R-tidyverse.html#missing-data-1",
@@ -3389,7 +3389,7 @@
     "href": "slides/2-data-collection.html#statistical-inference",
     "title": "Data Collection",
     "section": "Statistical inference",
-    "text": "Statistical inference\n\n\nStatistical inference is the process of using information from sample data to make conclusions about the population.\n\nFor example, we want to know \\(\\mu\\), mean length of fish in a population. So, we collect a sample of fish, measure their lengths, calculate the mean \\(\\bar{x}\\), and use \\(\\bar{x}\\) as an estimate of \\(\\mu\\). This is statistical inference.\n\n\n\nThe sample mean \\(\\bar{x}\\) depends on which particular fish we happened to get in our sample.\nTherefore, the sample mean \\(\\bar{x}\\) itself is a random variable.\nIf we were to take 1000 different samples, we’d get 1000 different means."
+    "text": "Statistical inference\n\n\nStatistical inference is the process of using information from sample data to make conclusions about the population.\n\nFor example, we want to know \\(\\mu\\), the true mean length of fish in a population. So, we collect a sample of fish, measure their lengths, calculate the mean \\(\\bar{x}\\), and use \\(\\bar{x}\\) as an estimate of \\(\\mu\\). This is statistical inference.\n\n\n\nThe sample mean \\(\\bar{x}\\) depends on which particular fish we happened to get in our sample.\nTherefore, the sample mean \\(\\bar{x}\\) itself is a random variable.\nIf we were to take 1000 different samples, we’d get 1000 different means."
   },
   {
     "objectID": "slides/2-data-collection.html#bias-vs-sampling-variance",
@@ -5562,5 +5562,19 @@
       "Workshops",
       "ANOVA and ANCOVA"
     ]
+  },
+  {
+    "objectID": "exercises/probability_more.html",
+    "href": "exercises/probability_more.html",
+    "title": "Probability exercises",
+    "section": "",
+    "text": "{css, echo=TRUE, class.source=\"bg-important\"} /* DO NOT DELETE OR CHANGE THIS CODE */ #answer {   background-color: #C5E4F3;   border-left: 3px solid #297EB1;   padding: 10px; }\nThis document provides extra examples of probability questions. These do not necessarily have to be done in R and include calculations covered in the lecture."
+  },
+  {
+    "objectID": "exercises/probability_more.html#bayes-rules-examples",
+    "href": "exercises/probability_more.html#bayes-rules-examples",
+    "title": "Probability exercises",
+    "section": "Bayes Rules examples",
+    "text": "Bayes Rules examples\nRecall Bayes Rule from the lecture:\n\\[P(A\\mid B)=\\frac {P(B\\mid A)P(A)}{P(B)}~~~~~~~~\\rm{s.t}~~ P(B)&gt;0\\]\n\n\\(P(A\\mid B)\\) and \\(P(B\\mid A)\\) are conditional probabilities.\n\\(P(A)\\) and \\(P(B)\\) are marginal or prior probabilities.\n\n\nHow to solve Bayes’ Rule Problems\n\n\n\n\n\n\nTip\n\n\n\n\nIdentify P(A) — the prior (base rate).\nFind P(B|A) — the likelihood (how probable is the evidence if A is true?).\nCompute P(B) using the law of total probability.\nApply the formula P(A|B) = P(B|A) × P(A) / P(B) to get the posterior. Interpret in plain language.\n\n\n\n\n\nExamples\nUse Bayes’ rule to solve the following examples:\n\n\n\n\n\n\nExample 1: Disease prevelence\n\n\nA disease affects 1% of the population. A diagnostic test has 99% sensitivity (true positive rate) and 95% specificity (true negative rate). A randomly selected patient tests positive. What is the probability they actually have the disease?\n\n\n::: {#answer}\n\n\n:::\n\n\n\nExample 2: Spam Detection\n40% of emails received are spam. The word “FREE” appears in 80% of spam emails and in 10% of legitimate emails. An email contains the word “FREE.” What is the probability it is spam?\n\n\n\n\nExample 3: Credit Card Fraud Detection\n0.5% of credit card transactions are fraudulent. A fraud alert system flags 90% of actual fraud cases (sensitivity = 0.90) but also triggers on 2% of legitimate transactions (false positive rate = 0.02). Given that a transaction is flagged, what is the probability it is truly fraudulent?\n\n\n\n\n\n\nSolutions\nExample 1: Disease\n\n\n\n\n\n\nTip\n\n\n\n\nP(disease) = 0.01, so P(no disease) = 0.99\nP(positive|disease) = 0.99 – sensitivity; P(positive|no disease) = 1 - 0.95 = 0.05 – False positive"
   }
 ]

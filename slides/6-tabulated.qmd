@@ -210,6 +210,7 @@ $$
 A safety inspector monitors car accidents at a bustling intersection. The inspector enters the counts of monthly accidents.
 
 Null: The sample data follow the Poisson distribution.
+
 Alternative: The sample data do not follow the Poisson distribution.
 
 

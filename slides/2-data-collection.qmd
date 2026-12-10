@@ -218,7 +218,7 @@ We call these **random variables** (often denoted with an upper case letter, $X$
 
 <br>
 
-For example, we want to know $\mu$, mean length of fish in a population. So, we collect a sample of fish, measure their lengths, calculate the mean $\bar{x}$, and use $\bar{x}$ as an estimate of $\mu$. This is *statistical inference*.
+For example, we want to know $\mu$, the true mean length of fish in a population. So, we collect a sample of fish, measure their lengths, calculate the mean $\bar{x}$, and use $\bar{x}$ as an estimate of $\mu$. This is *statistical inference*.
 :::
 
 ::: {.column width="50%"}

@@ -181,9 +181,12 @@ colorize <- function(x, color) {
 
 -   R coding can be hard to write from scratch. 
     `r colorize("So do not hesitate to adopt R codes written by others.", "red")`
-    Search the internet for R code to do what you want to do. The usual `copy and paste` trick works!
+    Search the internet for R code to do what you want to do. 
     
--   Warnings vs error messages: R gives warnings typically in `r colorize("orange", "orange")` and errors in `r colorize("red", "red")`. A warning means your code likely ran but there is something you should be aware of while an error means your code did not run. We recommend first trying to understand what the error is saying, check for common mistakes (missing failing to close a bracket or quotation, misspelling, capitalization, etc. ), then try to google your error message.
+-   Warnings vs error messages: R gives warnings typically in `r colorize("orange", "orange")` and errors in `r colorize("red", "red")`. 
+
+    - A warning means your code likely ran but there is something you should be aware of while an error means your code did not run. 
+    - We recommend first trying to understand what the error is saying, check for common mistakes (missing failing to close a bracket or quotation, misspelling, capitalization, etc. ), then try to google your error message.
 
 
 
@@ -454,7 +457,7 @@ Let's load that package now:
 library(tidyverse)
 ```
 
-Recommended reading to accompany this workshop is pages 1-11 of R for Data Science <https://r4ds.hadley.nz/>
+Optional reading to accompany this lecture is pages 1-11 of R for Data Science <https://r4ds.hadley.nz/>
 
 ## Tidy data
 
@@ -630,8 +633,8 @@ Precision: Precise data is specific and avoids unnecessary granularity or ambigu
 
 -   Multiple entries of the same observation
 
-      `janitor` package has a function get\_dupes() to find duplicate entries 
-      or the distinct() function from dplyr.
+      `janitor` package has a function `get\_dupes()` to find duplicate entries 
+      or the `distinct()` function from `dplyr`.
          
 
 ## Missing Data {.unnumbered}
@@ -643,8 +646,7 @@ data in the dataset.
 
 *Missing at random (MAR)* data is data conditionally missing at random. 
 
-For example a particular survey question, the response rate may differ depending on the respondent's gender. In this situation, the actual missingness may be random but still related to the
-gender variable.
+    For example a particular survey question, the response rate may differ depending on the respondent's gender. In this situation, the actual missingness may be random but still related to the gender variable.
 
 *Missing not at random (MNAR)* is the pattern when missingness is
 related to other variables in the dataset, as well as the values of the
@@ -658,16 +660,9 @@ single value without actually measuring the variable of interest.
 It is a good idea to check the quality of secondary data sourced from elsewhere. For example, there could be missing values in the dataset. Consider the Telomeres data downloaded from
 <https://rs.figshare.com/ndownloader/files/22850096>
 
-```{r}
-# #| eval: false
-# url <- "https://rs.figshare.com/ndownloader/files/22850096"
-# destfile <- "rsos192136_si_001.xlsx"
-# # 
-# download.file(url, destfile)
-
-```
 
 ```{r, echo=TRUE}
+#| eval: false
 url <- "https://rs.figshare.com/ndownloader/files/22850096"
 destfile <- "rsos192136_si_001.xlsx"
 
@@ -682,7 +677,7 @@ rsos192136_si_001 <- read_excel("../data/rsos192136_si_001.xlsx")
 
 The missingness of data can be quickly explored using many R packages. The downloaded Telomeres dataset contain many missing values.
 
-```{r, echo=TRUE, results='hide'}
+```{r,  results='hide'}
 library(VIM)
 
 res <- rsos192136_si_001 |> 

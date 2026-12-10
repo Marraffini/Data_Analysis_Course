@@ -159,20 +159,20 @@ df2
 Now join the two datasets using the different join functions:
 
 ```{r}
-df1 %>% inner_join(df2) 
+df1 |> inner_join(df2) 
 ```
 
 ```{r}
-df1 %>% left_join(df2)
+df1 |> left_join(df2)
 ```
 
 ```{r}
-df1 %>% right_join(df2)
-df2 %>% left_join(df1)
+df1 |> right_join(df2)
+df2 |> left_join(df1)
 ```
 
 ```{r}
-df1 %>% full_join(df2)
+df1 |> full_join(df2)
 ```
 
 What are the differences between the join functions?
@@ -187,9 +187,9 @@ You can use a join to add the carrier names to the flight data:
 ```{r, echo=TRUE}
 library(nycflights13)
 # Drop unimportant variables so it's easier to understand the join results.
-flights2 <- flights %>% select(year:day, hour, origin, dest, tailnum, carrier)
+flights2 <- flights |> select(year:day, hour, origin, dest, tailnum, carrier)
 
-flights2 %>% 
+flights2 |> 
   left_join(airlines)
 ```
 

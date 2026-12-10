@@ -20,6 +20,7 @@ In this section, we consider a row of numbers and consider the question, How do 
 
 ```{r}
 #| message: false
+#| warning: false
 library(tidyverse)
 theme_set(theme_minimal())
 ```
