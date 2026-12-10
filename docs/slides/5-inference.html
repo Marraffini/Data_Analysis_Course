@@ -308,7 +308,7 @@ standard deviation <span class="math inline">\(\sigma\)</span>.</p>
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb3"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb3-1"><a></a><span class="co"># A single sample</span></span>
 <span id="cb3-2"><a></a><span class="fu">sample</span>(qd_long, <span class="at">size =</span> <span class="dv">6</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
-<pre><code>[1] 40 39 39 41 38 38</code></pre>
+<pre><code>[1] 40 43 33 39 39 39</code></pre>
 </div>
 </div>
 </div>
@@ -318,25 +318,25 @@ standard deviation <span class="math inline">\(\sigma\)</span>.</p>
 <span id="cb5-2"><a></a><span class="fu">map</span>(<span class="dv">1</span><span class="sc">:</span><span class="dv">7</span>, <span class="sc">~</span> <span class="fu">sample</span>(qd_long, <span class="at">size =</span> <span class="dv">6</span>))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
 <pre><code>[[1]]
-[1] 40 37 43 38 39 39
+[1] 38 35 43 40 39 38
 
 [[2]]
-[1] 42 41 40 39 38 36
+[1] 42 37 40 42 40 39
 
 [[3]]
-[1] 39 38 42 41 42 40
+[1] 43 38 39 39 39 40
 
 [[4]]
-[1] 43 38 40 37 38 39
+[1] 40 38 41 39 39 37
 
 [[5]]
-[1] 40 37 39 39 40 40
+[1] 39 38 40 39 35 37
 
 [[6]]
-[1] 40 40 40 43 37 41
+[1] 39 38 38 40 44 42
 
 [[7]]
-[1] 41 43 45 37 40 35</code></pre>
+[1] 41 39 42 40 38 38</code></pre>
 </div>
 </div>
 </div>
@@ -362,21 +362,21 @@ standard deviation <span class="math inline">\(\sigma\)</span>.</p>
 <pre><code># A tibble: 15 × 2
    sample values
    &lt;fct&gt;   &lt;int&gt;
- 1 1          44
- 2 1          39
- 3 1          38
- 4 1          40
+ 1 1          43
+ 2 1          43
+ 3 1          39
+ 4 1          37
  5 1          39
- 6 1          43
+ 6 1          37
  7 2          41
- 8 2          41
- 9 2          38
-10 2          41
+ 8 2          42
+ 9 2          42
+10 2          40
 11 2          40
-12 2          39
+12 2          33
 13 3          38
-14 3          37
-15 3          41</code></pre>
+14 3          39
+15 3          40</code></pre>
 </div>
 </div>
 </div>
@@ -408,16 +408,16 @@ standard deviation <span class="math inline">\(\sigma\)</span>.</p>
 <pre><code># A tibble: 10 × 2
    sample  mean
    &lt;fct&gt;  &lt;dbl&gt;
- 1 1       39.7
- 2 2       39.5
- 3 3       40.2
- 4 4       40.8
+ 1 1       41  
+ 2 2       39.2
+ 3 3       39  
+ 4 4       39.8
  5 5       39.7
- 6 6       41.2
+ 6 6       38.2
  7 7       40  
  8 8       40.5
- 9 9       42.5
-10 10      39  </code></pre>
+ 9 9       39.3
+10 10      39.7</code></pre>
 </div>
 </div>
 </div>
