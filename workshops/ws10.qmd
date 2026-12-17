@@ -74,7 +74,7 @@ We can see that in all the combinations Setosa separates from the other two spec
 
 How can we integrate all that information of multiple variables?
 
-If we can find a way to combine all the variables into two single new variables we can summarize may plots into one. Principal Components (PCs) are exactly that, they can be thought as new variables that combines all the information of many variables into a few. This is call **Dimensional Reduction**.
+If we can find a way to combine all the variables into two single new variables we can summarize many plots into one. Principal Components (PCs) are exactly that, they can be thought as new variables that combines all the information of many variables into a few. This is call **Dimensional Reduction**.
 
 Obtaining the PCs can also be thought as getting a new set of axes that go trough all the datapoints as if we were "rotating" the original axis, but to a position were the distances to the first PC are minimized. Also, all the PCs are perpendicular to each other and therefore, uncorrelated.
 
@@ -303,6 +303,8 @@ Data originally collected by the British Board of Trade in their investigation o
  - 4	**Survived**:	No, Yes
 
 ```{r}
+data("Titanic")
+
 titanic_expanded <- as_tibble(Titanic) |> 
   uncount(weights = n)
 
@@ -314,15 +316,17 @@ summary(Titanic)
 
 ```
 
-We learned about Correspondence Analysis (CA) when we created contingency tables between two categorical variables to study their association. Similarly we can create contingency tables for all the levels in all the categorical variables. This is call a **Burt table**.
+We learned about [Correspondence Analysis](ws06.qmd#exercise-5.10) (CA) when we created contingency tables between two categorical variables to study their association. Similarly we can create contingency tables for all the levels in all the categorical variables. This is call a **Burt table**.
 
 
 We will use the `burt()` function from the `GDAtools` package to build one.
 
 ```{r}
-library(GDAtools)
+#library(GDAtools)
 
 burt <- burt(titanic_expanded)
+
+burt
 ```
 
 ### CA recap
@@ -332,10 +336,10 @@ we can now run CA on the Burt table
 ```{r}
 burt_ca <- CA(burt, graph = FALSE)
 
-category_coords <- burt_ca$row$coord %>%
+category_coords <- burt_ca$row$coord |> 
   as_tibble(rownames = "category")
 
-category_coords %>%
+category_coords |> 
   ggplot(aes(x = `Dim 1`, y = `Dim 2`, label = category)) +
   geom_point(color = "steelblue") +
     geom_text(vjust = -0.5, size = 3) +
@@ -452,6 +456,9 @@ Some of the more clear associations are that the Maserati Bora and FordPantera L
 rownames(mtcars_pca$rotation)[order(mtcars_pca$rotation[,1])]
 
 fviz_contrib(mtcars_pca, choice = "var")
+
+mtcars_pca$rotation
+
 ```
 The variables "cyl", "disp" and "mpg" are the ones that contribute the most to PC1
 
