@@ -514,9 +514,9 @@ kable(out1, caption = "t-tests for model parameters") %>%
 ```
 
 
-    -   $t$ tests of intercept and slope
+    -   t tests of intercept and slope
 
-    -   $H_0=true~slope=0$; $H_0=true~intercept=0$
+    -   H_0=true~slope=0; H_0=true~intercept=0
 
         -   For `Alcohol~deaths` model, the slope is significant
             but not the intercept
@@ -583,8 +583,8 @@ SS
 
 -   $R^2_{adj}=1-\frac{MS~Error}{MS~Total}$\
 where:\
-$MS~Error$ = $frac{SSE}{n-k-1}$\
-$MS~Total$ = $frac{SST}{n-1}$\
+$MS~Error$ = $\frac{SSE}{n-k-1}$\
+$MS~Total$ = $\frac{SST}{n-1}$\
 therefore $R^2_{adj}$ can also be written as: $R^2_{adj}=1-\frac{(1-R^2)*(n-1)}{(n-k-1)}$
 
 ## ANOVA $F$-test
